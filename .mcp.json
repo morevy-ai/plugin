@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "morevy": {
+      "type": "http",
+      "url": "https://app.morevy.ai/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "morevy",
+  "displayName": "Morevy",
+  "version": "1.0.0",
+  "description": "Ask Claude about your recurring revenue. Morevy sends back checked figures for the months you choose.",
+  "author": { "name": "Morevy", "url": "https://morevy.ai" },
+  "homepage": "https://morevy.ai",
+  "repository": "https://github.com/morevy-ai/plugin",
+  "license": "MIT",
+  "keywords": ["recurring revenue", "revenue", "retention", "finance", "reporting"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://morevy.ai/docs",
+  "privacyPolicyUrl": "https://morevy.ai/privacy",
+  "termsOfServiceUrl": "https://morevy.ai/terms"
+}

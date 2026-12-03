@@ -1,0 +1,17 @@
+{
+  "name": "morevy",
+  "owner": {
+    "name": "Morevy",
+    "email": "hello@morevy.ai"
+  },
+  "metadata": {
+    "description": "Morevy's own plugin for Claude."
+  },
+  "plugins": [
+    {
+      "name": "morevy",
+      "source": "./",
+      "description": "Ask Claude about your recurring revenue. Morevy sends back checked figures for the months you choose."
+    }
+  ]
+}
