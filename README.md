@@ -6,7 +6,7 @@
 
 # Morevy - Plugins for AI Agents<br><a href="https://morevy.ai/docs/what-reconciled-actually-means"><img src="assets/subtitle.svg" alt="Reconciled SaaS metrics & revenue modeling" height="27"></a>
 
-[![Website](https://img.shields.io/badge/website-morevy.ai-2f6d4f)](https://morevy.ai) [![Status: live](https://img.shields.io/badge/status-live-2ea44f)](#1-in-claude) [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmorevy-ai%2Fplugin%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=151917)](.claude-plugin/plugin.json) [![License: MIT](https://img.shields.io/badge/license-MIT-151917)](LICENSE)
+[![Website](https://img.shields.io/badge/website-morevy.ai-2f6d4f)](https://morevy.ai) [![Status: live](https://img.shields.io/badge/status-live-2ea44f)](#1-in-claude) [![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-151917)](.claude-plugin/plugin.json) [![License: MIT](https://img.shields.io/badge/license-MIT-151917)](LICENSE)
 
 ## ❌ Without Morevy
 
