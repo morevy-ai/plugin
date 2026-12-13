@@ -11,20 +11,19 @@ Morevy works the numbers out and checks them. You lay them out in Excel, so the 
 
 ## Before you build
 
-1. Find the months, the view and the workspace in the person's message. The view is the whole business, one group column, or two or three group columns together. If no months are named, ask which months. Do not guess them.
-2. Call `get_actuals_table` with `from` and `to` for those months. To split by a group column, add `group`. To split by two or three together, pass them as a list in `group`. The table ends at the month in focus, which is the latest month unless you pass `month`. For a later month, pass `month` too, set to the last month you want. A `to` past the month in focus is turned down.
+1. Find the months, the view and the workspace in the person's message. The view is the whole business, one group column, or two or three group columns together. If no months are named, leave out `from` and `to`. The table then sends the newest months, up to the month in focus. Say which months you used.
+2. Call `get_actuals_table`, with `from` and `to` when months were named. To split by a group column, add `group`. To split by two or three together, pass them as a list in `group`. The table ends at the month in focus, which is the latest month unless you pass `month`. For a later month, pass `month` too, set to the last month you want. A `to` past the month in focus is turned down.
 3. A big table comes in pages. If a reply has `next`, call again with every value in it, its `month` too. Keep going until `next` is empty.
 4. If you split by a group column, call `get_actuals_table` once more with no `group`, for the same months. The Checks tab ties the groups to this table.
 5. Call `get_month_movement` once, for the last month. Its rows give the customers at the start and end of that month, and the month end its card shows.
 6. Call `get_month_metrics` once, for the last month. Read its `basis`, which says how revenue was counted. It has Morevy's own revenue retention too.
 
-Do not ask the person a list of questions first. Ask about the months only if they named none.
+Do not ask the person a list of questions first.
 
 ## If something is missing
 
 - If the figures are not worked out, or a page of the table is missing, say so. Do not build the model. Never fill a gap.
 - If the reply says a table by group is not saved, pass on what it says. Morevy's own line tells the person what to do.
-- If there is no `get_actuals_table` tool, say Morevy cannot send a table for a model yet. Do not build one from other replies.
 - A figure Morevy sent empty stays empty. Never type a zero or a guess in its place.
 - Morevy leaves out a row that is zero in every month, such as Unchanged. If the model needs that row, you may fill it with 0. Add a note that says Morevy left it out because it was zero.
 - If a reply's note says a month may be a part month, end the model at the month before it. Keep that month on Actuals as sent, marked as a part month. Leave it off every other tab.
