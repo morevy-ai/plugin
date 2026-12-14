@@ -75,7 +75,7 @@ it is the first thing a diligence process checks.
 ## Quick ratio
 
 ```
-Quick ratio = (New + Expansion) / (Contraction + Churn)
+Quick ratio = (New + Growth) / (Contraction + Churn)
 ```
 
 Growth generated per unit of loss.

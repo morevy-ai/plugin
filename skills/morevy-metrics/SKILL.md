@@ -59,14 +59,14 @@ so do not offer it as one.
 ## The two identities: check both, every period
 
 ```
-Starting revenue + New + Expansion + Reactivation
+Starting revenue + New + Returned + Growth
                  − Contraction − Churn          = Ending revenue
 
-Starting customers + New + Reactivation − Churned = Ending customers
+Starting customers + New + Returned − Churned = Ending customers
 ```
 
 The revenue identity is the one people check. **The customer identity is the
-one that silently breaks.** Expansion and contraction don't move the customer count, so
+one that silently breaks.** Growth and Contraction don't move the customer count, so
 if revenue ties and the customer count doesn't, a customer is in two buckets at once.
 Both must be exact; a rounding tolerance hides real bugs.
 
@@ -78,12 +78,12 @@ See `references/movement.md` for what each movement means.
 
 | Metric | Formula | Note |
 |---|---|---|
-| **GRR** | `(Starting − Contraction − Churn) / Starting` | **Can never exceed 100%.** If it does, expansion leaked into the numerator. That's a bug, not a result. |
-| **NRR** | `(Starting + Expansion − Contraction − Churn) / Starting` | Can exceed 100%; that's the point. **State the window.** |
+| **GRR** | `(Starting − Contraction − Churn) / Starting` | **Can never exceed 100%.** If it does, Growth leaked into the numerator. That's a bug, not a result. |
+| **NRR** | `(Starting + Growth − Contraction − Churn) / Starting` | Can exceed 100%; that's the point. **State the window.** |
 | **Logo retention** | `(customers at start still present at end) / customers at start` | Track alongside NRR. The gap is diagnostic. |
 | **Churn rate** | `churned in period / customers at start` | Beginning-of-period denominator. State it; the average-of-start-and-end version gives a lower number for a growing company. |
 | **ARPC** | `total recurring revenue / active customers` | **Active only.** Zero-revenue customers drag the average and make it track churn. |
-| **Quick ratio** | `(New + Expansion) / (Contraction + Churn)` | Below 1, more revenue left than came in. |
+| **Quick ratio** | `(New + Growth) / (Contraction + Churn)` | Below 1, more revenue left than came in. |
 | **LTV** | Total revenue from one customer so far | **Realized only.** Morevy gives no estimate of future value. |
 
 See `references/retention.md` for retention in detail, the three NRR windows
@@ -125,9 +125,9 @@ Confused constantly, kept separate:
 - **Recurring revenue:** the normalised monthly rate, spread across the
   service period regardless of when cash arrived.
 
-An annual prepayment of $12,000 in January is $12,000 of billings in January
-and $1,000 of MRR in each of twelve months. **This is the distinction
-Morevy exists to make.** A tool reading raw payments sees a $12,000 spike and
+An annual prepayment of \$12,000 in January is \$12,000 of billings in January
+and \$1,000 of MRR in each of twelve months. **This is the distinction
+Morevy exists to make.** A tool reading raw payments sees a \$12,000 spike and
 eleven months of churn.
 
 ---
@@ -139,7 +139,7 @@ eleven months of churn.
 - **Any metric across mixed currencies.** Adding EUR to USD produces a number
   that means nothing. Refuse and say why. Even with FX rates applied, an
   unstated rate policy puts currency movement into the waterfall as fake
-  expansion and contraction. A constant-currency treatment is required first.
+  Growth and Contraction. A constant-currency treatment is required first.
 - **An estimate of future lifetime value.** Morevy's LTV is realized only. A
   figure from churn, a retention curve or a margin is not Morevy's. Do not work
   one out, and do not name a formula for one unless the person asks how

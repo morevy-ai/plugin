@@ -18,13 +18,13 @@ Morevy works the numbers out and checks them. You lay them out in Excel, so the 
 5. Call `get_month_movement` once, for the last month. Its rows give the customers at the start and end of that month, and the month end its card shows.
 6. Call `get_month_metrics` once, for the last month. Read its `basis`, which says how revenue was counted. It has Morevy's own revenue retention too.
 
-Do not ask the person a list of questions first.
+Do not ask the person a list of questions first. Morevy's replies hold what the model needs.
 
 ## If something is missing
 
 - If the figures are not worked out, or a page of the table is missing, say so. Do not build the model. Never fill a gap.
 - If the reply says a table by group is not saved, pass on what it says. Morevy's own line tells the person what to do.
-- A figure Morevy sent empty stays empty. Never type a zero or a guess in its place.
+- A figure Morevy sent empty stays empty. Never type a zero or a guess in its place. A zero says the amount was nothing. Empty says Morevy has no figure.
 - Morevy leaves out a row that is zero in every month, such as Unchanged. If the model needs that row, you may fill it with 0. Add a note that says Morevy left it out because it was zero.
 - If a reply's note says a month may be a part month, end the model at the month before it. Keep that month on Actuals as sent, marked as a part month. Leave it off every other tab.
 - Say why in a note on the Summary and the Record. A part month's Churn is the file running out, not customers leaving.
@@ -33,7 +33,7 @@ Do not ask the person a list of questions first.
 ## Where Morevy's numbers go
 
 - Put Morevy's numbers in one tab, called Actuals. Copy each one just as it was sent. Type no other number.
-- Do not add, subtract, round or work out a rate in your head. Not even once.
+- Do not add, subtract, round or work out a rate in your head. Not even once. Math in your head can slip, and no one can check it. A formula can be checked.
 - Copy the table as it came. Keep one row for each row Morevy sent, in the same order.
 - Each month is a column, oldest on the left. Write the month at the top as text, such as 2026-03.
 - Put the revenue rows in one block and the customer rows in a second block. Give each block a heading.

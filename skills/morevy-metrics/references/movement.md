@@ -7,11 +7,11 @@ Six mutually exclusive buckets. Every customer lands in exactly one per period.
 | Component | Definition |
 |---|---|
 | **New** | First revenue ever from this customer. |
-| **Expansion** | Present last period and this period, paying more. |
+| **Growth** | Present last period and this period, paying more. Often called expansion. |
 | **Contraction** | Present last period and this period, paying less. |
 | **Churn** | Present last period, absent this period. |
-| **Reactivation** | Absent last period, present this period, has revenue in some earlier period. |
-| **Retained flat** | Present both periods, same amount. |
+| **Returned** | Absent last period, present this period, has revenue in some earlier period. Often called reactivation. |
+| **Unchanged** | Present both periods, same amount. |
 
 ---
 
