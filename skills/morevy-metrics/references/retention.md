@@ -39,14 +39,13 @@ grows without new sales.
 
 Three defensible answers, materially different:
 
-| Window | Computation | When to use |
+| Window | Computation | Note |
 |---|---|---|
-| **Monthly** | One period | Volatile below ~500 customers. Report only with a trailing average alongside. |
-| **Monthly annualised** | `(monthly NRR)^12` | Compounds noise. Avoid unless explicitly asked. |
-| **Trailing twelve months** | Each customer's revenue this month vs the same month a year ago | **Default.** Most stable, and what people usually mean by "our NRR". |
+| **Monthly** | One period | **Morevy's.** It moves more from month to month when there are few customers. |
+| **Monthly annualised** | `(monthly NRR)^12` | Compounds noise. |
+| **Trailing twelve months** | Each customer's revenue this month vs the same month a year ago | What many companies mean by "our NRR". Needs **13 months** of data: month 0 and month 12. |
 
-TTM needs **13 months** of data: month 0 and month 12. With less, state what
-you have rather than annualising a monthly figure.
+Morevy's NRR is monthly. Say the window whenever you quote it.
 
 ---
 
@@ -65,11 +64,8 @@ Report it alongside revenue retention, because the direction of the gap tells
 you something the individual numbers don't:
 
 - **Logo retention below revenue retention** means small customers are leaving.
-  Often fine. Sometimes an early warning about the entry-level tier or a
-  self-serve funnel.
 - **Logo retention above revenue retention** means large customers are shrinking.
-  Almost always the more serious of the two, and invisible if only NRR is
-  reported.
+  If only NRR is reported, this does not show.
 
 ---
 
@@ -82,8 +78,8 @@ Churn rate = churned in period / customers at start of period
 The denominator is a real choice. Some use the average of start and end counts,
 which produces a **lower** number for a growing company. Both are defensible.
 
-Pick beginning-of-period, state it, and never mix the two in one report. A
-benchmark computed the other way is not comparable to yours.
+Morevy uses beginning-of-period: the customers at the start of the month. State
+it, and never mix the two in one report.
 
 Revenue churn takes the same shape with amounts:
 
@@ -93,15 +89,3 @@ Revenue churn = churned revenue / starting revenue
 
 Note that revenue churn and `1 − GRR` are **not** the same thing. GRR also
 subtracts contraction.
-
----
-
-## Comparing to published benchmarks
-
-Most published retention figures state neither their window nor their treatment
-of new business, so they are not comparable to yours without an assumption you
-can't verify.
-
-Where a benchmark is used anyway, state the source, the year, and the segment
-it was drawn from, and say plainly if the comparison set is a different kind
-of business. A B2B SaaS NRR band tells a membership business nothing.
