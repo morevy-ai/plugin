@@ -6,7 +6,7 @@
 
 # Morevy - Plugins for AI tools<br><a href="https://morevy.ai/docs/what-reconciled-actually-means"><img src="https://raw.githubusercontent.com/morevy-ai/plugin/139e5f2288787776bad60e34c360a49dca6ba99c/assets/subtitle.svg" alt="Reconciled SaaS metrics & revenue modeling" height="27"></a>
 
-[![Website](https://img.shields.io/badge/website-morevy.ai-2f6d4f)](https://morevy.ai) [![Status: live](https://img.shields.io/badge/status-live-2ea44f)](https://morevy.ai/docs/connect-claude) ![Version: 1.0.5](https://img.shields.io/badge/version-1.0.5-151917) [![License: MIT](https://img.shields.io/badge/license-MIT-151917)](LICENSE)
+[![Website](https://img.shields.io/badge/website-morevy.ai-2f6d4f)](https://morevy.ai) [![Status: live](https://img.shields.io/badge/status-live-2ea44f)](https://morevy.ai/docs/connect-claude) ![Version: 1.0.6](https://img.shields.io/badge/version-1.0.6-151917) [![License: MIT](https://img.shields.io/badge/license-MIT-151917)](LICENSE)
 
 ## ❌ Without Morevy
 
@@ -20,17 +20,11 @@ You paste your billing file into an AI chat. The AI does the math. You get:
 
 Morevy does the math and checks it. Claude reads the numbers and explains them. Your chat shows the same number as Morevy.
 
-```txt
-How did our MRR do in March?
-```
+> How did our MRR do in March?
 
-```txt
-Which customers left in March, and how much did each take?
-```
+> Which customers left in March, and how much did each take?
 
-```txt
-How was March counted?
-```
+> How was March counted?
 
 Works in Claude (web, desktop, phone), Cowork and Claude Code:
 
@@ -52,27 +46,19 @@ Works in Claude (web, desktop, phone), Cowork and Claude Code:
 
 No month named? Morevy uses the latest one.
 
-```txt
-How did churn look in February?
-```
+> How did churn look in February?
 
 ### Name a client
 
 Have clients in Morevy? Say their name.
 
-```txt
-Give me the March rundown for Acme.
-```
+> Give me the March rundown for Acme.
 
 ### Ask for a report or a model
 
-```txt
-Write a short update for my boss on March.
-```
+> Write a short update for my boss on March.
 
-```txt
-Build me an Excel model of all my months, by region and plan.
-```
+> Build me an Excel model of all my months, by region and plan.
 
 ### A review needs your yes
 
@@ -126,7 +112,7 @@ This repo holds Morevy's address and the [four guides](skills). It runs nothing 
 > [!NOTE]
 > Morevy writes the guides. Changes made here get replaced. To suggest one, email hello@morevy.ai.
 
-Found a security problem? See [SECURITY.md](SECURITY.md).
+Found a security problem? Email security@morevy.ai. See [SECURITY.md](SECURITY.md).
 
 ## 🤝 More from Morevy
 

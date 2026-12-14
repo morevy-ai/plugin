@@ -72,33 +72,31 @@ Morevy keeps the rules the month was counted by. It keeps who answered each one 
 
 Use for "how are we doing", "give me the rundown" or "give me a health check". Keep the words outside the table under 120.
 
-```
-**[Month and year]: [the verdict in one short sentence. No score.]**
-Covers [first month] to [last month]. In focus: [month].
-
-**Key numbers**
-| Number | Value | In plain words |
-|---|---|---|
-
-🟢 **Working**
-- [One line. A fact with Morevy's number.]
-- [Two bullets at most.]
-
-🔴 **Needs a look**
-- [One line. A fact with Morevy's number.]
-- [Two bullets at most.]
-
-**How firm is this number**
-- [A rule left open first, with ❓ before it. Then a changed rule, then the checks. One line each. If no rule is open or changed: "Same rules as before. Every check matches." If Morevy sent no rules at all: "No one has set a rule for this month." Then say how the month was counted, from the basis Morevy sent.]
-
-❓ **What the numbers can't tell**
-- [One line.]
-
-➡️ **Ask next**
-1. [A ready question. See "Ask next" below.]
-2.
-3.
-```
+> **[Month and year]: [the verdict in one short sentence. No score.]**
+> Covers [first month] to [last month]. In focus: [month].
+>
+> **Key numbers**
+> | Number | Value | In plain words |
+> |---|---|---|
+>
+> 🟢 **Working**
+> - [One line. A fact with Morevy's number.]
+> - [Two bullets at most.]
+>
+> 🔴 **Needs a look**
+> - [One line. A fact with Morevy's number.]
+> - [Two bullets at most.]
+>
+> **How firm is this number**
+> - [A rule left open first, with ❓ before it. Then a changed rule, then the checks. One line each. If no rule is open or changed: "Same rules as before. Every check matches." If Morevy sent no rules at all: "No one has set a rule for this month." Then say how the month was counted, from the basis Morevy sent.]
+>
+> ❓ **What the numbers can't tell**
+> - [One line.]
+>
+> ➡️ **Ask next**
+> 1. [A ready question. See "Ask next" below.]
+> 2.
+> 3.
 
 Put these in the Key numbers table when Morevy sent them, in this order: Ending, Net change, Net customers, Gross revenue retention, Net revenue retention, Revenue churn rate, Customer churn rate.
 
@@ -108,41 +106,39 @@ If the Morevy card shows, leave Ending and Net change out of Key numbers. The ca
 
 Use for "what happened", "explain the month" or "what changed and who drove it". Use this exact layout. Keep the words outside the tables under 150.
 
-```
-**[Month and year]: [the story in one short sentence]**
-Covers [first month] to [last month]. In focus: [month].
-
-**The headline**
-| | |
-|---|---|
-| Start of the month | [Starting] |
-| End of the month | [Ending] |
-| Change | [Net change] |
-| Customers, up or down | [Net customers] |
-
-**What moved**
-| | Movement | Amount | Customers | In plain words |
-|---|---|---|---|---|
-| ⬆️ | New | | | Joined this month |
-| ⬆️ | Returned | | | Came back |
-| ⬆️ | Growth | | | Paid more |
-| ⬇️ | Contraction | | | Paid less |
-| ⬇️ | Churn | | | Stopped paying |
-
-**Who drove it**
-| Customer | Movement | Amount |
-|---|---|---|
-
-**How firm is this number**
-- ❓ Open: [a rule Morevy marks Left open, quoted. One line on which number it could change.]
-- Changed: [a new or changed rule, quoted.]
-- Checks: [Morevy's checks, in a few words. Say plainly if a check did not match.]
-
-➡️ **Ask next**
-1. [A ready question. See "Ask next" below.]
-2.
-3.
-```
+> **[Month and year]: [the story in one short sentence]**
+> Covers [first month] to [last month]. In focus: [month].
+>
+> **The headline**
+> | | |
+> |---|---|
+> | Start of the month | [Starting] |
+> | End of the month | [Ending] |
+> | Change | [Net change] |
+> | Customers, up or down | [Net customers] |
+>
+> **What moved**
+> | | Movement | Amount | Customers | In plain words |
+> |---|---|---|---|---|
+> | ⬆️ | New | | | Joined this month |
+> | ⬆️ | Returned | | | Came back |
+> | ⬆️ | Growth | | | Paid more |
+> | ⬇️ | Contraction | | | Paid less |
+> | ⬇️ | Churn | | | Stopped paying |
+>
+> **Who drove it**
+> | Customer | Movement | Amount |
+> |---|---|---|
+>
+> **How firm is this number**
+> - ❓ Open: [a rule Morevy marks Left open, quoted. One line on which number it could change.]
+> - Changed: [a new or changed rule, quoted.]
+> - Checks: [Morevy's checks, in a few words. Say plainly if a check did not match.]
+>
+> ➡️ **Ask next**
+> 1. [A ready question. See "Ask next" below.]
+> 2.
+> 3.
 
 If the Morevy card shows, leave out The headline and What moved. The card has them. Start with Who drove it.
 
@@ -150,17 +146,15 @@ If the Morevy card shows, leave out The headline and What moved. The card has th
 
 Use for "explain this to my boss" or "write an update for someone who is not a numbers person". Under 120 words. No table.
 
-```
-**[Month and year] update**
-
-[The story in one short sentence.]
-
-- [The number that matters most, with what it means.]
-- [The biggest gain, with who or what drove it.]
-- [The biggest loss, with who drove it.]
-
-**One thing to watch:** [one line]
-```
+> **[Month and year] update**
+>
+> [The story in one short sentence.]
+>
+> - [The number that matters most, with what it means.]
+> - [The biggest gain, with who or what drove it.]
+> - [The biggest loss, with who drove it.]
+>
+> **One thing to watch:** [one line]
 
 Leave the rules out of the plain note, unless Morevy marks one Left open. Then add one line for it, starting "❓ **Still open:**".
 
@@ -190,17 +184,15 @@ When the person says one of these lines, call the tool and show the rows as a sm
 
 The figures and names below are made up, to show the shape. Never use them in a report.
 
-```
-**September 2026 update**
-
-MRR rose \$12.4K in September 2026, to \$516.4K.
-
-- MRR is what customers pay each month, with yearly plans spread across the year. It ended at \$516.4K.
-- New customers added \$18.2K. Northwind Trading Co was the biggest, at \$4.2K.
-- Churn took away \$9.1K. Churn means customers who paid last month and nothing this month. Harbor Lane Studio was the biggest, at \$3.0K.
-
-**One thing to watch:** Contraction took away \$4.6K, from 9 customers who paid less.
-```
+> **September 2026 update**
+>
+> MRR rose \$12.4K in September 2026, to \$516.4K.
+>
+> - MRR is what customers pay each month, with yearly plans spread across the year. It ended at \$516.4K.
+> - New customers added \$18.2K. Northwind Trading Co was the biggest, at \$4.2K.
+> - Churn took away \$9.1K. Churn means customers who paid last month and nothing this month. Harbor Lane Studio was the biggest, at \$3.0K.
+>
+> **One thing to watch:** Contraction took away \$4.6K, from 9 customers who paid less.
 
 It has no table and no reason why. Every figure is copied. It says what MRR and Churn mean once.
 

@@ -22,9 +22,7 @@ one customer at a time.
 
 ## Why Morevy gives no estimate: the common formula is wrong, in the flattering direction
 
-```
-WRONG:  expected lifetime = 1 / monthly churn rate
-```
+> WRONG:  expected lifetime = 1 / monthly churn rate
 
 It assumes churn is constant: that a customer in month two is exactly as
 likely to leave as one in month forty.
@@ -37,16 +35,14 @@ early risk.
 
 Worked example: 10% monthly churn for three months, then 2%:
 
-```
-Survival:  S0 = 1.000
-           S1 = 0.900
-           S2 = 0.810
-           S3 = 0.729
-           tail = 0.729 × (0.98 / 0.02) = 35.7
-
-Expected lifetime = 1 + 0.9 + 0.81 + 0.729 + 35.7  ≈  39.2 months
-Naive (1 / 0.02)                                    =  50.0 months
-```
+> Survival:  S0 = 1.000
+>            S1 = 0.900
+>            S2 = 0.810
+>            S3 = 0.729
+>            tail = 0.729 × (0.98 / 0.02) = 35.7
+>
+> Expected lifetime = 1 + 0.9 + 0.81 + 0.729 + 35.7  ≈  39.2 months
+> Naive (1 / 0.02)                                    =  50.0 months
 
 **28% overstatement**, and it lands directly on the value of new business.
 
@@ -74,9 +70,7 @@ it is the first thing a diligence process checks.
 
 ## Quick ratio
 
-```
-Quick ratio = (New + Growth) / (Contraction + Churn)
-```
+> Quick ratio = (New + Growth) / (Contraction + Churn)
 
 Growth generated per unit of loss.
 

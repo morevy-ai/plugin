@@ -63,48 +63,44 @@ Do not ask the person a list of questions first. Morevy's replies hold what the 
 
 Use these tabs, in this order. After the Summary, they follow the model Morevy itself downloads. Leave out a tab the person does not need, but always keep the Summary.
 
-```
-Summary      the tie to Morevy, the headline figures, the takeaways, the charts
-Cover        what the file is, where the figures came from, the colour key
-By period    the MRR bridge, then the Customer bridge, one column a month
-Quarterly    only whole calendar quarters
-TTM          only with 12 months or more, each column the 12 months to that month
-Inputs       only for a forecast the person asks for
-Actuals      Morevy's numbers, as sent
-Model        only for a forecast the person asks for
-Checks       every check, with PASS or CHECK
-Record       the source, the version, and the checks in one line
-```
+> Summary      the tie to Morevy, the headline figures, the takeaways, the charts
+> Cover        what the file is, where the figures came from, the colour key
+> By period    the MRR bridge, then the Customer bridge, one column a month
+> Quarterly    only whole calendar quarters
+> TTM          only with 12 months or more, each column the 12 months to that month
+> Inputs       only for a forecast the person asks for
+> Actuals      Morevy's numbers, as sent
+> Model        only for a forecast the person asks for
+> Checks       every check, with PASS or CHECK
+> Record       the source, the version, and the checks in one line
 
 The By period tab has these rows, in this order. The first bridge is the whole business, from Morevy's whole business table. Split by a group column, give each group its own bridge under it.
 
-```
-MRR bridge
-  Beginning MRR
-  New
-  Returned
-  Growth
-  Contraction
-  Churn
-  Unchanged                  only if the table has it
-  Ending MRR
-  Check
-  Net MRR added
-  Inflow                     New, Returned and Growth
-  Outflow                    Contraction and Churn
-  % MRR growth
-  % Gross MRR retention      not on cash collected
-  % Net MRR retention        not on cash collected
-
-Customer bridge
-  Beginning customers        only by group
-  New customers
-  Returned customers
-  Churned customers
-  Ending customers           only by group
-  Check                      only by group
-  Net customers added
-```
+> MRR bridge
+>   Beginning MRR
+>   New
+>   Returned
+>   Growth
+>   Contraction
+>   Churn
+>   Unchanged                  only if the table has it
+>   Ending MRR
+>   Check
+>   Net MRR added
+>   Inflow                     New, Returned and Growth
+>   Outflow                    Contraction and Churn
+>   % MRR growth
+>   % Gross MRR retention      not on cash collected
+>   % Net MRR retention        not on cash collected
+>
+> Customer bridge
+>   Beginning customers        only by group
+>   New customers
+>   Returned customers
+>   Churned customers
+>   Ending customers           only by group
+>   Check                      only by group
+>   Net customers added
 
 - Never add up the groups' movements to make a total. A customer who moves from one group to another counts in both. The whole business table has the true total.
 - Above the rows, put the month as text, such as 2026-03. Under it, put the month in words, such as March 2026.
@@ -125,18 +121,16 @@ The Summary is the first tab, in every model. It is what a busy person reads fir
 - At the top, one line reads the Checks tab: `="Ties to Morevy: "&Checks!C5`. Under it, put the last month end two ways: worked out here, and from Morevy.
 - Then the headline figures for the last month. Each one is a formula over By period or Actuals.
 
-```
-MRR at month end
-Change on the month before        and as a percent
-Change on the year before         and as a percent
-Inflow                            New, Returned and Growth
-Outflow                           Contraction and Churn
-Net MRR added
-Customers at the start            from the month's own rows
-Customers at the end              from the month's own rows
-Gross revenue retention           Morevy's own, when sent
-Net revenue retention             Morevy's own, when sent
-```
+> MRR at month end
+> Change on the month before        and as a percent
+> Change on the year before         and as a percent
+> Inflow                            New, Returned and Growth
+> Outflow                           Contraction and Churn
+> Net MRR added
+> Customers at the start            from the month's own rows
+> Customers at the end              from the month's own rows
+> Gross revenue retention           Morevy's own, when sent
+> Net revenue retention             Morevy's own, when sent
 
 - With fewer than 13 months, write "not enough months" in grey for the year before.
 - Then three to five takeaways. Each is a sentence made by a formula, such as `="MRR rose "&TEXT(C9,"$#,##0")&" in March 2026."`.
@@ -150,12 +144,10 @@ Net revenue retention             Morevy's own, when sent
 
 Put four charts on the Summary, under the takeaways. Draw each one from the By period tab.
 
-```
-MRR at month end             a line
-Money in and money out       columns, Inflow above zero and Outflow below
-Net MRR added                columns
-Customers                    lines of New, Returned and Churned customers
-```
+> MRR at month end             a line
+> Money in and money out       columns, Inflow above zero and Outflow below
+> Net MRR added                columns
+> Customers                    lines of New, Returned and Churned customers
 
 - Use Excel's own charts, made with openpyxl. Never a picture of a chart.
 - Show the last 24 months. With fewer, show them all. Every month stays on By period.
