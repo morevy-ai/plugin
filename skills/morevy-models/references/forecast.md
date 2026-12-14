@@ -14,15 +14,13 @@
 
 Use these settings on Inputs when they fit:
 
-```
-New customers per month
-MRR per new customer
-Returned customers per month
-MRR per returning customer
-Customer churn, monthly rate
-Revenue churn, monthly rate
-Growth from existing customers, monthly rate
-Contraction, monthly rate
-```
+> New customers per month
+> MRR per new customer
+> Returned customers per month
+> MRR per returning customer
+> Customer churn, monthly rate
+> Revenue churn, monthly rate
+> Growth from existing customers, monthly rate
+> Contraction, monthly rate
 
 A churn or contraction rate is a size, so its formula uses `ABS`. The Model puts the minus back. Use `ABS` nowhere else.

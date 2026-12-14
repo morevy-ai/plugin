@@ -14,9 +14,7 @@ growth measures wearing a retention label.
 
 ## Gross revenue retention
 
-```
-GRR = (Starting − Contraction − Churn) / Starting
-```
+> GRR = (Starting − Contraction − Churn) / Starting
 
 **GRR can never exceed 100%.** Both subtractions are non-negative, so a result
 above 100% is arithmetically impossible. If you see one, Growth has leaked
@@ -28,9 +26,7 @@ GRR is the honest floor: what the base does with no upsell.
 
 ## Net revenue retention
 
-```
-NRR = (Starting + Growth − Contraction − Churn) / Starting
-```
+> NRR = (Starting + Growth − Contraction − Churn) / Starting
 
 Can exceed 100%, and that is the point: it measures whether the existing base
 grows without new sales.
@@ -51,10 +47,8 @@ Morevy's NRR is monthly. Say the window whenever you quote it.
 
 ## Logo retention
 
-```
-Logo retention = (customers present at start still present at end)
-                 / customers at start
-```
+> Logo retention = (customers present at start still present at end)
+>                  / customers at start
 
 Counts customers, ignores amounts.
 
@@ -71,9 +65,7 @@ you something the individual numbers don't:
 
 ## Churn rate
 
-```
-Churn rate = churned in period / customers at start of period
-```
+> Churn rate = churned in period / customers at start of period
 
 The denominator is a real choice. Some use the average of start and end counts,
 which produces a **lower** number for a growing company. Both are defensible.
@@ -83,9 +75,7 @@ it, and never mix the two in one report.
 
 Revenue churn takes the same shape with amounts:
 
-```
-Revenue churn = churned revenue / starting revenue
-```
+> Revenue churn = churned revenue / starting revenue
 
 Note that revenue churn and `1 − GRR` are **not** the same thing. GRR also
 subtracts contraction.

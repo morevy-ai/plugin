@@ -80,20 +80,18 @@ Write each answer from Morevy's figures this way, unless the person asks for som
 
 The person asks "What changed in September?" No card shows. The figures below are made up, to show the shape. Never use them in an answer.
 
-```
-MRR rose \$12.4K in September 2026, to \$516.4K.
-This covers January 2026 to September 2026. Here is September 2026.
-
-- New added \$18.2K, from 14 customers.
-- Churn took away \$9.1K, from 6 customers. Churn means customers who paid last month and nothing this month.
-- Growth added \$7.9K. Contraction took away \$4.6K.
-- Every check matches.
-
-Source: Morevy, [the version name the reply sent].
-
-1. Who churned in September 2026?
-2. Who is behind New?
-```
+> MRR rose \$12.4K in September 2026, to \$516.4K.
+> This covers January 2026 to September 2026. Here is September 2026.
+>
+> - New added \$18.2K, from 14 customers.
+> - Churn took away \$9.1K, from 6 customers. Churn means customers who paid last month and nothing this month.
+> - Growth added \$7.9K. Contraction took away \$4.6K.
+> - Every check matches.
+>
+> Source: Morevy, [the version name the reply sent].
+>
+> 1. Who churned in September 2026?
+> 2. Who is behind New?
 
 It leads with the change. It names the range and the month. It uses a few figures, each one copied. It says what Churn means once. It gives no reason why. It ends with one block of next questions.
 

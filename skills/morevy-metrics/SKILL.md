@@ -58,12 +58,10 @@ so do not offer it as one.
 
 ## The two identities: check both, every period
 
-```
-Starting revenue + New + Returned + Growth
-                 − Contraction − Churn          = Ending revenue
-
-Starting customers + New + Returned − Churned = Ending customers
-```
+> Starting revenue + New + Returned + Growth
+>                  − Contraction − Churn          = Ending revenue
+>
+> Starting customers + New + Returned − Churned = Ending customers
 
 The revenue identity is the one people check. **The customer identity is the
 one that silently breaks.** Growth and Contraction don't move the customer count, so
