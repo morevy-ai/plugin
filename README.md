@@ -50,6 +50,11 @@ Works two ways:
 2. Find Morevy. Pick Connect.
 3. Sign in to Morevy. Allow Claude.
 
+Then add the guides. They help Claude write your answers the Morevy way.
+
+1. Go to Plugins, then Discover.
+2. Find Morevy. Pick Add.
+
 ### 2. In Claude Code
 
 1. Type `/plugin`. Open Discover.
@@ -123,7 +128,7 @@ These two run Morevy's review on a month. Claude asks you first.
 
 ## 📚 Included guides
 
-Claude Code only.
+They work in Claude, Cowork and Claude Code.
 
 - **[Figures](skills/morevy-figures/SKILL.md):** how to ask Morevy, and never guess a number.
 - **[Reports](skills/morevy-reports/SKILL.md):** how to write a monthly rundown or a short note.
