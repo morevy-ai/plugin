@@ -6,7 +6,7 @@
 
 # Morevy - Plugins for AI tools<br><a href="https://morevy.ai/docs/what-reconciled-actually-means"><img src="https://raw.githubusercontent.com/morevy-ai/plugin/139e5f2288787776bad60e34c360a49dca6ba99c/assets/subtitle.svg" alt="Reconciled SaaS metrics & revenue modeling" height="27"></a>
 
-[![Website](https://img.shields.io/badge/website-morevy.ai-2f6d4f)](https://morevy.ai) [![Status: live](https://img.shields.io/badge/status-live-2ea44f)](https://morevy.ai/docs/connect-claude) ![Version: 1.0.4](https://img.shields.io/badge/version-1.0.4-151917) [![License: MIT](https://img.shields.io/badge/license-MIT-151917)](LICENSE)
+[![Website](https://img.shields.io/badge/website-morevy.ai-2f6d4f)](https://morevy.ai) [![Status: live](https://img.shields.io/badge/status-live-2ea44f)](https://morevy.ai/docs/connect-claude) ![Version: 1.0.5](https://img.shields.io/badge/version-1.0.5-151917) [![License: MIT](https://img.shields.io/badge/license-MIT-151917)](LICENSE)
 
 ## ❌ Without Morevy
 
@@ -32,10 +32,10 @@ Which customers left in March, and how much did each take?
 How was March counted?
 ```
 
-Works two ways:
+Works in Claude (web, desktop, phone), Cowork and Claude Code:
 
-- **Claude** (web, desktop, phone): reads your numbers.
-- **Claude Code:** reads your numbers, plus four guides: figures, metrics, reports and models.
+- **The connector:** reads your numbers.
+- **The plugin:** adds four guides: figures, metrics, reports and models.
 
 <a id="soon"></a>**Soon:** ChatGPT and Codex.
 
@@ -104,7 +104,7 @@ These two run Morevy's review on a month. Claude asks you first.
 
 ## 📚 Included guides
 
-Claude Code only.
+They work in Claude, Cowork and Claude Code.
 
 - **[Figures](skills/morevy-figures/SKILL.md):** how to ask Morevy, and never guess a number.
 - **[Reports](skills/morevy-reports/SKILL.md):** how to write a monthly rundown or a short note.
