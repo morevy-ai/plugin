@@ -19,7 +19,7 @@ GRR = (Starting − Contraction − Churn) / Starting
 ```
 
 **GRR can never exceed 100%.** Both subtractions are non-negative, so a result
-above 100% is arithmetically impossible. If you see one, expansion has leaked
+above 100% is arithmetically impossible. If you see one, Growth has leaked
 into the numerator. Treat it as a bug and stop, rather than reporting it.
 
 GRR is the honest floor: what the base does with no upsell.
@@ -29,7 +29,7 @@ GRR is the honest floor: what the base does with no upsell.
 ## Net revenue retention
 
 ```
-NRR = (Starting + Expansion − Contraction − Churn) / Starting
+NRR = (Starting + Growth − Contraction − Churn) / Starting
 ```
 
 Can exceed 100%, and that is the point: it measures whether the existing base
