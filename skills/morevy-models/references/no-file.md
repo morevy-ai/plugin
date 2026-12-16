@@ -4,8 +4,8 @@
 
 If you cannot make a file:
 
-- Say so in one line. The person can turn on "Create and edit files" in Claude's settings. On a work plan, the owner may need to.
+- Say so in one line. The person can turn on "Create and edit files" in Claude's app controls. On a work plan, the owner may need to.
 - Show Morevy's numbers as a small table in the chat, as sent. Six months at most.
 - Under it, list each formula to type, one a line, such as "In B9, type =SUM(B2:B8)".
 - Tell the person to copy the table, click cell A1 of a new sheet, and paste.
-- If a name starts with = + - or @, put a ' in front of it, so the sheet keeps it as text.
+- If a name starts with an equals sign, a plus sign, a minus sign or an at sign, put a ' in front of it, so the sheet keeps it as text.
