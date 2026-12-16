@@ -1,3 +1,5 @@
+![Morevy. For the person who has to explain the number. The ARR rulebook your agents must follow. You own the math. AI explains it.](assets/cover.png)
+
 # Morevy - Plugins for AI tools
 
 **Morevy for Claude.** For the person who has to explain the number. You own the math. AI explains it.
