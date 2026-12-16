@@ -28,7 +28,7 @@ Do not ask the person a list of questions first. Morevy's replies hold what the 
 - Morevy leaves out a row that is zero in every month, such as Unchanged. If the model needs that row, you may fill it with 0. Add a note that says Morevy left it out because it was zero.
 - If a reply's note says a month may be a part month, end the model at the month before it. Keep that month on Actuals as sent, marked as a part month. Leave it off every other tab.
 - Say why in a note on the Summary and the Record. A part month's Churn is the file running out, not customers leaving.
-- Some things Morevy does not send. If the person wants one, say Morevy does not have it.
+- Some things Morevy does not send. If the person wants one, say Morevy does not have it. Then offer the nearest thing Morevy can answer, as the figures guide says.
 
 ## Where Morevy's numbers go
 
