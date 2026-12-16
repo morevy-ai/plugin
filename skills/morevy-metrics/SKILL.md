@@ -9,24 +9,50 @@ description: "What each recurring revenue metric means, how Morevy counts the on
 
 ## With Morevy connected
 
-Morevy works the figures out. This guide says what each one means, so you can explain it. Follow the Morevy figures guide as well.
+Morevy works the figures out. This guide says what each one means, so you can explain it.
 
-- Where Morevy sends a metric, use Morevy's figure. Do not work out your own beside it.
-- Use the formulas below to explain a figure, and to check what a person says about one.
+These rules hold in this file. You do not need another guide for them.
+
+- Where Morevy sends a metric, use Morevy's figure.
+- Never use a rate from memory. Call the tool again.
+- Give no score, grade or benchmark. Give the definition, not a judgment.
+- Name the month in words, such as September 2026.
+- When the answer shows Morevy's figures, end with the receipt line: Morevy · September 2026 · covers January to September 2026 · version "Q3 reviewed" · signed · every check matches.
+- The version name, as the reply sends it. If it sends none, write "today's figures".
+- "Signed" or "draft", as Morevy tags the version. If it gives no tag, leave it out. Do not guess one.
+- The checks: "every check matches", or how many did not match, or "no checks sent".
+- Use the definitions below to explain a figure, and to test a figure the person brings.
 - Say Morevy's names. Morevy says Growth for expansion, and Returned for reactivation.
+- When the person asks for a metric's value or whether it is good, quote Morevy's figure, state its window, and say what it means in plain words. Always give the plain-words meaning, even when the person also asks whether the figure is good. For net revenue retention, give all three ideas in one short sentence: it covers the customers you already had last month; it leaves out new customers; and it shows their Growth, Contraction and Churn as a share of what they paid last month. For example: "Net revenue retention tracks revenue from the customers you already had last month, leaves out new customers, and compares what they paid this month with what they paid last month after Growth, Contraction and Churn." Any clear wording that keeps those three ideas is fine.
+- For MRR, say: "the monthly value of customers' active recurring fees, such as subscriptions, retainers, maintenance plans and minimum usage fees. Example: a yearly plan counts as one twelfth each month, even if the customer pays in full, once a year."
+- MRR leaves out one-time fees, project work and usage above a commitment.
+- When you need the person to pick a workspace, a month, a time range, or a group, offer choices. See "Pick from a list" below.
 
 No accounting body defines NRR, GRR, logo retention, an ARR bridge or the quick
 ratio. There is no FASB, IASB or AICPA standard for any of them. They are
 conventions, and anyone claiming a "standard" definition is asserting one.
 
 **So never claim a figure uses the correct definition. State the definition,
-show the arithmetic, and let the reader change it.** This is how the SEC asks
+show how it is counted, and let the reader change it.** This is how the SEC asks
 public companies to report a key metric: define it, say how it's calculated,
 say why it's useful, and flag when the method changed.
 
-Most of the formulas below have one obvious version and one or two ways to get
+Most of the rates below have one obvious version and one or two ways to get
 it subtly wrong. The wrong versions produce plausible numbers that fall apart
 when a buyer, a board member or an auditor checks them.
+
+## Pick from a list
+
+When you need the person to pick a workspace, a month, a time range, or a group, offer clickable choices if the chat can show them. If it cannot, show a short numbered list.
+
+- Put the likely choice first.
+- Use the value that matches the person's reply.
+- Do not make the person type a name or value that is in the list.
+- If there are many choices, show the most likely ones first and let the person narrow the list.
+- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one.
+- Do not ask a list of questions before you start the work.
+
+When more than one choice is missing, ask for them together in one short message. Give each field its own short numbered list with a heading. Say how to answer, such as "Reply with one number for each field, like 1, 1, 1, 1."
 
 ## How Morevy counts what it sends
 
@@ -34,25 +60,30 @@ Every rate Morevy sends covers one month: the month in focus against the month
 before. Each is measured against the revenue or the customers at the start of
 the month.
 
-| Morevy's name | How Morevy counts it |
+| Morevy's name | How Morevy counts it, and what goes wrong |
 |---|---|
-| Gross revenue retention | Revenue at the start, less Contraction and Churn, over revenue at the start. |
-| Net revenue retention | The same, plus Growth. Morevy's NRR covers one month: this month against last. |
-| Customer retention | Customers at the start who still pay, over customers at the start. |
-| Customer churn rate | Customers who churned, over customers at the start. |
-| Revenue churn rate | Revenue from customers who churned, over revenue at the start. |
+| Gross revenue retention | Revenue at the start, less Contraction and Churn, over revenue at the start. Can never exceed 100%: above that, Growth has leaked in. That is a bug, not a result. |
+| Net revenue retention | The same, plus Growth. Morevy's NRR covers one month: this month against last. It can exceed 100%, and that is the point. State the window every time you quote it. In plain words: revenue from customers you already had last month, after Growth, Contraction and Churn, as a share of what they paid last month. |
+| Customer retention | Customers at the start who still have revenue, over customers at the start. Also called logo retention. |
+| Customer churn rate | Customers who churned, over customers at the start. The denominator is the start of the month, never the average of start and end. |
+| Revenue churn rate | Revenue from customers who churned, over revenue at the start. Not the same as 1 − GRR, which also takes Contraction out. |
 | New revenue rate | New revenue, over revenue at the start. |
 | Returned revenue rate | Revenue from customers who came back, over revenue at the start. |
 | Net change rate | The month's net change in revenue, over revenue at the start. |
-| Avg revenue per customer | MRR at the end of the month, over customers at the end. |
-| Realized lifetime value | One customer's total revenue so far, up to the month in focus. |
+| Avg revenue per customer | MRR at the end of the month, over customers at the end. Active customers only: a customer with no revenue drags the average. |
+| Realized lifetime value | One customer's total revenue so far, up to the month in focus. Realized only: no estimate of future value. |
 
-Quote each of these as Morevy sent it, by its name. Do not work one out again from other figures,
-even to show how it adds up. Do not add or multiply monthly amounts for it.
+Quote each of these as Morevy sent it, by its name. Never put your own figure beside Morevy's in the same answer.
+Do not build another window from monthly figures, such as a trailing twelve months. If Morevy does not send it, say so.
 
-Realized lifetime value is the customer's total revenue so far. Either name is right.
+Either name for lifetime value is right.
 A total of their bills is cash billed, not lifetime value,
 so do not offer it as one.
+
+See `references/retention.md` for retention in detail, the three NRR windows
+and the logo-vs-revenue diagnostic.
+See `references/lifetime.md` for realized LTV, why the common lifetime
+estimate overstates, and right-censoring.
 
 ---
 
@@ -66,28 +97,19 @@ so do not offer it as one.
 The revenue identity is the one people check. **The customer identity is the
 one that silently breaks.** Growth and Contraction don't move the customer count, so
 if revenue ties and the customer count doesn't, a customer is in two buckets at once.
-Both must be exact; a rounding tolerance hides real bugs.
+Both must be exact. A tolerance may cover rounding under one unit, a dollar or a
+customer. It never covers a missing row or a wrong sign.
 
 See `references/movement.md` for what each movement means.
 
 ---
 
-## Quick formulas
+## Quick ratio
 
-| Metric | Formula | Note |
-|---|---|---|
-| **GRR** | `(Starting − Contraction − Churn) / Starting` | **Can never exceed 100%.** If it does, Growth leaked into the numerator. That's a bug, not a result. |
-| **NRR** | `(Starting + Growth − Contraction − Churn) / Starting` | Can exceed 100%; that's the point. **State the window.** |
-| **Logo retention** | `(customers at start still present at end) / customers at start` | Track alongside NRR. The gap is diagnostic. |
-| **Churn rate** | `churned in period / customers at start` | Beginning-of-period denominator. State it; the average-of-start-and-end version gives a lower number for a growing company. |
-| **ARPC** | `total recurring revenue / active customers` | **Active only.** Zero-revenue customers drag the average and make it track churn. |
-| **Quick ratio** | `(New + Growth) / (Contraction + Churn)` | Below 1, more revenue left than came in. |
-| **LTV** | Total revenue from one customer so far | **Realized only.** Morevy gives no estimate of future value. |
+> Quick ratio = (New + Growth) / (Contraction + Churn)
 
-See `references/retention.md` for retention in detail, the three NRR windows
-and the logo-vs-revenue diagnostic.
-See `references/lifetime.md` for realized LTV, why the common lifetime
-estimate overstates, and right-censoring.
+Growth generated per unit of loss. Below 1, more revenue left than came in.
+Show the formula and the amounts Morevy sent. Give no verdict.
 
 ---
 
@@ -138,13 +160,9 @@ eleven months of churn.
   that means nothing. Refuse and say why. Even with FX rates applied, an
   unstated rate policy puts currency movement into the waterfall as fake
   Growth and Contraction. A constant-currency treatment is required first.
-- **An estimate of future lifetime value.** Morevy's LTV is realized only. A
-  figure from churn, a retention curve or a margin is not Morevy's. Do not work
-  one out, and do not name a formula for one unless the person asks how
-  estimates work.
+- **An estimate of future lifetime value.** Morevy's is realized. The second
+  trap above says why. Do not offer one.
 - **Benchmarks.** Most published NRR and churn figures state neither their
-  window nor their treatment of new business, so they cannot be compared with
-  yours. Put no other company's or industry figure beside one of yours, and
-  give no verdict such as good or bad. Say what a fair comparison would need
-  instead: the same window, the same treatment of new customers, and the same
-  kind of business.
+  window nor their treatment of new business. Say what a fair comparison would
+  need: the same window, the same treatment of new customers, and the same kind
+  of business.
