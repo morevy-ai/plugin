@@ -1,12 +1,10 @@
-<p align="center">
-  <a href="https://morevy.ai"><img src="https://raw.githubusercontent.com/morevy-ai/plugin/139e5f2288787776bad60e34c360a49dca6ba99c/assets/cover.png" alt="Morevy. For the person who has to explain the number. You own the math. AI explains it." width="100%"></a>
-</p>
+# Morevy - Plugins for AI tools
 
-[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-171B18?style=for-the-badge&logo=claude&logoColor=D97757&labelColor=2f6d4f)](https://claude.ai/directory/connectors/morevy) [![Add to Claude Code](https://img.shields.io/badge/Add_to-Claude_Code-171B18?style=for-the-badge&logo=claude&logoColor=D97757&labelColor=2f6d4f)](https://morevy.ai/docs/connect-claude) [![ChatGPT: soon](https://img.shields.io/badge/Soon-ChatGPT-171B18?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI%2BPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE0Ljk0OSA2LjU0N2EzLjk0IDMuOTQgMCAwIDAtLjM0OC0zLjI3MyA0LjExIDQuMTEgMCAwIDAtNC40LTEuOTM0QTQuMSA0LjEgMCAwIDAgOC40MjMuMiA0LjE1IDQuMTUgMCAwIDAgNi4zMDUuMDg2YTQuMSA0LjEgMCAwIDAtMS44OTEuOTQ4IDQuMDQgNC4wNCAwIDAgMC0xLjE1OCAxLjc1MyA0LjEgNC4xIDAgMCAwLTEuNTYzLjY3OUE0IDQgMCAwIDAgLjU1NCA0LjcyYTMuOTkgMy45OSAwIDAgMCAuNTAyIDQuNzMxIDMuOTQgMy45NCAwIDAgMCAuMzQ2IDMuMjc0IDQuMTEgNC4xMSAwIDAgMCA0LjQwMiAxLjkzM2MuMzgyLjQyNS44NTIuNzY0IDEuMzc3Ljk5NS41MjYuMjMxIDEuMDk1LjM1IDEuNjcuMzQ2IDEuNzguMDAyIDMuMzU4LTEuMTMyIDMuOTAxLTIuODA0YTQuMSA0LjEgMCAwIDAgMS41NjMtLjY4IDQgNCAwIDAgMCAxLjE0LTEuMjUzIDMuOTkgMy45OSAwIDAgMC0uNTA2LTQuNzE2bS02LjA5NyA4LjQwNmEzLjA1IDMuMDUgMCAwIDEtMS45NDUtLjY5NGwuMDk2LS4wNTQgMy4yMy0xLjgzOGEuNTMuNTMgMCAwIDAgLjI2NS0uNDU1di00LjQ5bDEuMzY2Ljc3OHEuMDIuMDExLjAyNS4wMzV2My43MjJjLS4wMDMgMS42NTMtMS4zNjEgMi45OTItMy4wMzcgMi45OTZtLTYuNTMtMi43NWEyLjk1IDIuOTUgMCAwIDEtLjM2LTIuMDFsLjA5NS4wNTdMNS4yOSAxMi4wOWEuNTMuNTMgMCAwIDAgLjUyNyAwbDMuOTQ5LTIuMjQ2djEuNTU1YS4wNS4wNSAwIDAgMS0uMDIyLjA0MUw2LjQ3MyAxMy4zYy0xLjQ1NC44MjYtMy4zMTEuMzM1LTQuMTUtMS4wOThtLS44NS02Ljk0QTMuMDIgMy4wMiAwIDAgMSAzLjA3IDMuOTQ5djMuNzg1YS41MS41MSAwIDAgMCAuMjYyLjQ1MWwzLjkzIDIuMjM3LTEuMzY2Ljc3OWEuMDUuMDUgMCAwIDEtLjA0OCAwTDIuNTg1IDkuMzQyYTIuOTggMi45OCAwIDAgMS0xLjExMy00LjA5NHptMTEuMjE2IDIuNTcxTDguNzQ3IDUuNTc2bDEuMzYyLS43NzZhLjA1LjA1IDAgMCAxIC4wNDggMGwzLjI2NSAxLjg2YTMgMyAwIDAgMSAxLjE3MyAxLjIwNyAyLjk2IDIuOTYgMCAwIDEtLjI3IDMuMiAzLjA1IDMuMDUgMCAwIDEtMS4zNi45OTdWOC4yNzlhLjUyLjUyIDAgMCAwLS4yNzYtLjQ0NW0xLjM2LTIuMDE1LS4wOTctLjA1Ny0zLjIyNi0xLjg1NWEuNTMuNTMgMCAwIDAtLjUzIDBMNi4yNDkgNi4xNTNWNC41OThhLjA0LjA0IDAgMCAxIC4wMTktLjA0TDkuNTMzIDIuN2EzLjA3IDMuMDcgMCAwIDEgMy4yNTcuMTM5Yy40NzQuMzI1Ljg0My43NzggMS4wNjYgMS4zMDMuMjIzLjUyNi4yODkgMS4xMDMuMTkxIDEuNjY0ek01LjUwMyA4LjU3NSA0LjEzOSA3LjhhLjA1LjA1IDAgMCAxLS4wMjYtLjAzN1Y0LjA0OWMwLS41Ny4xNjYtMS4xMjcuNDc2LTEuNjA3cy43NTItLjg2NCAxLjI3NS0xLjEwNWEzLjA4IDMuMDggMCAwIDEgMy4yMzQuNDFsLS4wOTYuMDU0LTMuMjMgMS44MzhhLjUzLjUzIDAgMCAwLS4yNjUuNDU1em0uNzQyLTEuNTc3IDEuNzU4LTEgMS43NjIgMXYybC0xLjc1NSAxLTEuNzYyLTF6Ii8%2BPC9zdmc%2B)](#soon) [![Codex: soon](https://img.shields.io/badge/Soon-Codex-171B18?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI%2BPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE0Ljk0OSA2LjU0N2EzLjk0IDMuOTQgMCAwIDAtLjM0OC0zLjI3MyA0LjExIDQuMTEgMCAwIDAtNC40LTEuOTM0QTQuMSA0LjEgMCAwIDAgOC40MjMuMiA0LjE1IDQuMTUgMCAwIDAgNi4zMDUuMDg2YTQuMSA0LjEgMCAwIDAtMS44OTEuOTQ4IDQuMDQgNC4wNCAwIDAgMC0xLjE1OCAxLjc1MyA0LjEgNC4xIDAgMCAwLTEuNTYzLjY3OUE0IDQgMCAwIDAgLjU1NCA0LjcyYTMuOTkgMy45OSAwIDAgMCAuNTAyIDQuNzMxIDMuOTQgMy45NCAwIDAgMCAuMzQ2IDMuMjc0IDQuMTEgNC4xMSAwIDAgMCA0LjQwMiAxLjkzM2MuMzgyLjQyNS44NTIuNzY0IDEuMzc3Ljk5NS41MjYuMjMxIDEuMDk1LjM1IDEuNjcuMzQ2IDEuNzguMDAyIDMuMzU4LTEuMTMyIDMuOTAxLTIuODA0YTQuMSA0LjEgMCAwIDAgMS41NjMtLjY4IDQgNCAwIDAgMCAxLjE0LTEuMjUzIDMuOTkgMy45OSAwIDAgMC0uNTA2LTQuNzE2bS02LjA5NyA4LjQwNmEzLjA1IDMuMDUgMCAwIDEtMS45NDUtLjY5NGwuMDk2LS4wNTQgMy4yMy0xLjgzOGEuNTMuNTMgMCAwIDAgLjI2NS0uNDU1di00LjQ5bDEuMzY2Ljc3OHEuMDIuMDExLjAyNS4wMzV2My43MjJjLS4wMDMgMS42NTMtMS4zNjEgMi45OTItMy4wMzcgMi45OTZtLTYuNTMtMi43NWEyLjk1IDIuOTUgMCAwIDEtLjM2LTIuMDFsLjA5NS4wNTdMNS4yOSAxMi4wOWEuNTMuNTMgMCAwIDAgLjUyNyAwbDMuOTQ5LTIuMjQ2djEuNTU1YS4wNS4wNSAwIDAgMS0uMDIyLjA0MUw2LjQ3MyAxMy4zYy0xLjQ1NC44MjYtMy4zMTEuMzM1LTQuMTUtMS4wOThtLS44NS02Ljk0QTMuMDIgMy4wMiAwIDAgMSAzLjA3IDMuOTQ5djMuNzg1YS41MS41MSAwIDAgMCAuMjYyLjQ1MWwzLjkzIDIuMjM3LTEuMzY2Ljc3OWEuMDUuMDUgMCAwIDEtLjA0OCAwTDIuNTg1IDkuMzQyYTIuOTggMi45OCAwIDAgMS0xLjExMy00LjA5NHptMTEuMjE2IDIuNTcxTDguNzQ3IDUuNTc2bDEuMzYyLS43NzZhLjA1LjA1IDAgMCAxIC4wNDggMGwzLjI2NSAxLjg2YTMgMyAwIDAgMSAxLjE3MyAxLjIwNyAyLjk2IDIuOTYgMCAwIDEtLjI3IDMuMiAzLjA1IDMuMDUgMCAwIDEtMS4zNi45OTdWOC4yNzlhLjUyLjUyIDAgMCAwLS4yNzYtLjQ0NW0xLjM2LTIuMDE1LS4wOTctLjA1Ny0zLjIyNi0xLjg1NWEuNTMuNTMgMCAwIDAtLjUzIDBMNi4yNDkgNi4xNTNWNC41OThhLjA0LjA0IDAgMCAxIC4wMTktLjA0TDkuNTMzIDIuN2EzLjA3IDMuMDcgMCAwIDEgMy4yNTcuMTM5Yy40NzQuMzI1Ljg0My43NzggMS4wNjYgMS4zMDMuMjIzLjUyNi4yODkgMS4xMDMuMTkxIDEuNjY0ek01LjUwMyA4LjU3NSA0LjEzOSA3LjhhLjA1LjA1IDAgMCAxLS4wMjYtLjAzN1Y0LjA0OWMwLS41Ny4xNjYtMS4xMjcuNDc2LTEuNjA3cy43NTItLjg2NCAxLjI3NS0xLjEwNWEzLjA4IDMuMDggMCAwIDEgMy4yMzQuNDFsLS4wOTYuMDU0LTMuMjMgMS44MzhhLjUzLjUzIDAgMCAwLS4yNjUuNDU1em0uNzQyLTEuNTc3IDEuNzU4LTEgMS43NjIgMXYybC0xLjc1NSAxLTEuNzYyLTF6Ii8%2BPC9zdmc%2B)](#soon)
+**Morevy for Claude.** For the person who has to explain the number. You own the math. AI explains it.
 
-# Morevy - Plugins for AI tools<br><a href="https://morevy.ai/docs/what-reconciled-actually-means"><img src="https://raw.githubusercontent.com/morevy-ai/plugin/139e5f2288787776bad60e34c360a49dca6ba99c/assets/subtitle.svg" alt="Reconciled SaaS metrics & revenue modeling" height="27"></a>
+Reconciled SaaS metrics & revenue modeling.
 
-[![Website](https://img.shields.io/badge/website-morevy.ai-2f6d4f)](https://morevy.ai) [![Status: live](https://img.shields.io/badge/status-live-2ea44f)](https://morevy.ai/docs/connect-claude) ![Version: 1.0.6](https://img.shields.io/badge/version-1.0.6-151917) [![License: MIT](https://img.shields.io/badge/license-MIT-151917)](LICENSE)
+Version: 1.0.6 · License: MIT.
 
 ## ❌ Without Morevy
 
@@ -26,19 +24,43 @@ Morevy does the math and checks it. Claude reads the numbers and explains them. 
 
 > How was March counted?
 
-Works in Claude (web, desktop, phone), Cowork and Claude Code:
+Ask for a short update for your boss, and one answer looks like this. The figures and names are made up:
+
+> **March 2026 update**
+>
+> MRR rose \$12.4K in March 2026, to \$516.4K.
+>
+> - MRR is the monthly value of customers' active recurring fees, such as subscriptions, retainers, maintenance plans and minimum usage fees. Example: a yearly plan counts as one twelfth each month, even if the customer pays in full, once a year. It ended at \$516.4K.
+> - New customers added \$18.2K. Northwind Trading Co was the biggest, at \$4.2K.
+> - Churn took away \$9.1K. Churn means a customer had revenue last month and none this month. Harbor Lane Studio was the biggest, at \$3.0K.
+>
+> **One thing to watch:** Contraction took away \$4.6K, from 9 customers who paid less.
+>
+> Morevy · March 2026 · covers January 2026 to March 2026 · version "March reviewed" · signed · every check matches
+
+The last line is the receipt: the month, the version, and the check result.
+
+Works in Claude (browser, desktop, phone), Cowork and Claude Code:
 
 - **The connector:** reads your numbers.
 - **The plugin:** adds four guides: figures, metrics, reports and models.
 
-<a id="soon"></a>**Soon:** ChatGPT and Codex.
+**Soon:** ChatGPT and Codex.
 
 ## 🚀 Get started
 
-> [!NOTE]
-> You need a paid Morevy plan. You just sign in.
+> **Note:** You need a paid Morevy plan. You just sign in.
 
-**[See how to connect on Morevy's help page →](https://morevy.ai/docs/connect-claude)**
+Add Morevy from its Claude directory listing. Then connect the Morevy connector when Claude asks you to sign in. Morevy's help page has the steps for Claude, Cowork and Claude Code.
+
+## 🔎 Prove it
+
+You do not have to take the answer on trust. Try this test.
+
+1. **Pick a month you know.** Choose one whose MRR or churn you can check by eye.
+2. **Ask for the answer.** Ask: "What changed in March?" Use the month you picked in place of March.
+3. **Compare it with Morevy.** Open the same month in Morevy, on the version the receipt names. The MRR at the end of the month and each movement should match. If a figure differs, check the version first. Then ask Claude to show the figure again.
+4. **Read the receipt.** Check the version and the check result. If a check did not match, Claude says so before the numbers.
 
 ## 💡 Tips
 
@@ -62,73 +84,70 @@ Have clients in Morevy? Say their name.
 
 ### A review needs your yes
 
-> [!NOTE]
-> Reading your numbers doesn't use your plan. If Morevy hasn't reviewed a month yet, Claude can ask it to. That uses your plan, so Claude tells you the cost and waits for your yes.
+> **Note:** Reading your numbers doesn't use your plan. If Morevy hasn't reviewed a month yet, Claude can ask it to. That uses your plan, so Claude tells you the cost and waits for your yes.
 
 ## 🧰 Available tools
 
 These only read. They don't use your plan.
 
-- `about_morevy`: what Morevy can do
-- `list_workspaces`: your workspaces and clients
-- `get_month_movement`: what moved in a month, and if the totals add up
-- `get_movement_drivers`: which customers caused a change
-- `get_month_metrics`: the month's main numbers
-- `get_retention`: who stayed, by when they joined
-- `get_customer_history`: one customer, month by month
-- `get_actuals_table`: many months in one table, for a spreadsheet
-- `get_month_rulings`: answers the owner gave about the month
-- `get_rules_applied`: the rules used to count the month
+- about_morevy: what Morevy can do
+- list_workspaces: your workspaces and clients
+- pick_report: pick a workspace and a month from lists
+- get_month_movement: what moved in a month, and if the totals add up
+- get_movement_drivers: which customers caused a change
+- get_month_metrics: the month's main numbers
+- get_retention: who stayed, by when they joined
+- get_customer_history: one customer, month by month
+- get_actuals_table: many months in one table, for a spreadsheet
+- get_month_rulings: answers the owner gave about the month
+- get_month_versions: the saved versions of a month
+- get_rules_applied: the rules used to count the month
 
 These two run Morevy's review on a month. Claude asks you first.
 
-- `check_figures`: if a month is reviewed, and what a review would cost
-- `work_out_figures`: reviews the months you said yes to
+- check_figures: if a month is reviewed, and what a review would cost
+- work_out_figures: reviews the months you said yes to
 
-> [!NOTE]
-> None of these tools can change your data.
+> **Note:** None of these tools can change your data.
+
+## 🚫 What Morevy will not do
+
+Morevy gives you the number and what moved. It stops there, on purpose.
+
+- **No score or grade.** It never says a number is good or bad. It does not know what good looks like for your company.
+- **No benchmark.** It puts no other company's or industry's figure beside yours. Most published figures do not say how they were counted.
+- **No reasons.** It says who left or paid less, not why. Morevy does not know why.
+- **No forecast, and no future lifetime value.** A forecast in a model is yours. Lifetime value is the revenue so far.
+- **No edits.** Morevy can review a month, but no tool can change your figures.
 
 ## 📚 Included guides
 
 They work in Claude, Cowork and Claude Code.
 
-- **[Figures](skills/morevy-figures/SKILL.md):** how to ask Morevy, and never guess a number.
-- **[Reports](skills/morevy-reports/SKILL.md):** how to write a monthly rundown or a short note.
-- **[Models](skills/morevy-models/SKILL.md):** how to build an Excel model that checks back to Morevy.
-- **[Metrics](skills/morevy-metrics/SKILL.md):** what each number means, and how it can go wrong.
+- **Figures:** how to ask Morevy, and never guess a number.
+- **Reports:** how to write a monthly rundown or a short note.
+- **Models:** how to build an Excel model that checks back to Morevy.
+- **Metrics:** what each number means, and how it can go wrong.
 
 ## 📤 What it sends
 
 - **To Morevy:** the workspace, month and customer you asked about, and any months you say yes to.
 - **To Claude:** the numbers you asked for, with real customer names and amounts.
 
-> [!NOTE]
-> Once numbers are in your Claude chat, Claude's terms cover them, not Morevy's. See section 6.7 of our [DPA](https://morevy.ai/dpa).
+> **Note:** Once numbers are in your Claude chat, Claude's terms cover them, not Morevy's. See section 6.7 of Morevy's data processing addendum, on Morevy's website.
 
 ## 📦 About this repo
 
-This repo holds Morevy's address and the [four guides](skills). It runs nothing on your computer. Morevy does the math on its own servers. That code is not here.
+This repo holds Morevy's server location and the four guides. It runs nothing on your computer. Morevy does the math on its own servers. That code is not here.
 
-> [!NOTE]
-> Morevy writes the guides. Changes made here get replaced. To suggest one, email hello@morevy.ai.
+> **Note:** Morevy writes the guides. Changes made here get replaced. To suggest one, use the contact details on Morevy's listing page.
 
-Found a security problem? Email security@morevy.ai. See [SECURITY.md](SECURITY.md).
-
-## 🤝 More from Morevy
-
-- 🌐 [Website](https://morevy.ai)
-- 📖 [Help page](https://morevy.ai/docs/connect-claude) and [docs](https://morevy.ai/docs)
-- 🔒 [Security](https://morevy.ai/security), [privacy](https://morevy.ai/privacy), [terms](https://morevy.ai/terms) and [DPA](https://morevy.ai/dpa)
-- ✉️ hello@morevy.ai
+Found a security problem? Use the security contact on Morevy's listing page or website.
 
 ## 📄 License
 
-MIT. See [LICENSE](LICENSE).
+MIT.
 
 ---
 
-<p align="center">
-  <a href="https://morevy.ai"><img src=".claude-plugin/icon.png" alt="Morevy" width="40"></a>
-  <br>
-  <sub>Computed. Checked. Explained.</sub>
-</p>
+*Computed. Checked. Explained.*
