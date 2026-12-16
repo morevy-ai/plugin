@@ -118,7 +118,7 @@ The By period tab has these rows, in this order. The first bridge is the whole b
 
 The Summary is the first tab, in every model. It is what a busy person reads first.
 
-- At the top, one line reads the Checks tab: `="Ties to Morevy: "&Checks!C5`. Under it, put the last month end two ways: worked out here, and from Morevy.
+- At the top, one line reads the Checks tab's ALL PASS cell: `="Ties to Morevy: "&Checks!C5`. Under it, put the last month end two ways: worked out here, and from Morevy.
 - Then the headline figures for the last month. Each one is a formula over By period or Actuals.
 
 > MRR at month end
@@ -160,13 +160,13 @@ Put four charts on the Summary, under the takeaways. Draw each one from the By p
 
 The Checks tab ties the workbook's totals to Morevy's own totals, with formulas. It shows plainly when they do not match.
 
-- Put a tolerance cell at the top, in blue, set to 1. A check passes when its gap is under 1: under a dollar, or under one customer.
+- Put the tolerance in cell C3, in blue, set to 1. A check passes when its gap is under 1: under a dollar, or under one customer.
 - Morevy sends each figure to the cent, so a sum of many figures can be a few cents off. The tolerance covers that.
 - Give each check one row: what it checks, Morevy's figure, the workbook's figure, the gap, then PASS or CHECK.
 - The gap is a formula. A check over many months needs a gap row: one plain formula a month, and "no start" where a month has none. A bridge's Check row is one.
 - Then the check's gap is the largest gap in that row: `=MAX(MAX(row),-MIN(row))`. `MAX` and `MIN` pass over text in every app.
 - PASS or CHECK is a formula too: `=IF(ABS(gap)<tolerance,"PASS","CHECK")`. Wrap it in `IFERROR` so a check that breaks reads CHECK, not blank.
-- At the top, one cell reads ALL PASS when all checks pass. It reads ATTENTION when one fails.
+- Cell C5 reads ALL PASS when all checks pass. It reads ATTENTION when one fails. The Summary and the other tabs point at C5, so keep it there.
 - Put a line at the top of each other tab. It reads the Checks tab, and warns when a check fails.
 
 Check these, for the whole business and for each group:

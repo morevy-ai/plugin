@@ -15,7 +15,7 @@ Morevy works the figures out. This guide says what each one means, so you can ex
 - Use the formulas below to explain a figure, and to check what a person says about one.
 - Say Morevy's names. Morevy says Growth for expansion, and Returned for reactivation.
 
-No accounting body defines NRR, GRR, logo retention, an ARR bridge or the quick
+No accounting body defines NRR, GRR, customer retention, an ARR bridge or the quick
 ratio. There is no FASB, IASB or AICPA standard for any of them. They are
 conventions, and anyone claiming a "standard" definition is asserting one.
 
@@ -68,7 +68,7 @@ one that silently breaks.** Growth and Contraction don't move the customer count
 if revenue ties and the customer count doesn't, a customer is in two buckets at once.
 Both must be exact; a rounding tolerance hides real bugs.
 
-See `references/movement.md` for what each movement means.
+See `references/movement.md` for what each movement means, and the quick ratio.
 
 ---
 
@@ -78,14 +78,14 @@ See `references/movement.md` for what each movement means.
 |---|---|---|
 | **GRR** | `(Starting − Contraction − Churn) / Starting` | **Can never exceed 100%.** If it does, Growth leaked into the numerator. That's a bug, not a result. |
 | **NRR** | `(Starting + Growth − Contraction − Churn) / Starting` | Can exceed 100%; that's the point. **State the window.** |
-| **Logo retention** | `(customers at start still present at end) / customers at start` | Track alongside NRR. The gap is diagnostic. |
-| **Churn rate** | `churned in period / customers at start` | Beginning-of-period denominator. State it; the average-of-start-and-end version gives a lower number for a growing company. |
-| **ARPC** | `total recurring revenue / active customers` | **Active only.** Zero-revenue customers drag the average and make it track churn. |
+| **Customer retention** | `(customers at start still present at end) / customers at start` | Also called logo retention. Track alongside NRR. The gap is diagnostic. |
+| **Customer churn rate** | `churned in period / customers at start` | Beginning-of-period denominator. State it; the average-of-start-and-end version gives a lower number for a growing company. |
+| **Avg revenue per customer** | `total recurring revenue / active customers` | **Active only.** Zero-revenue customers drag the average and make it track churn. |
 | **Quick ratio** | `(New + Growth) / (Contraction + Churn)` | Below 1, more revenue left than came in. |
 | **LTV** | Total revenue from one customer so far | **Realized only.** Morevy gives no estimate of future value. |
 
 See `references/retention.md` for retention in detail, the three NRR windows
-and the logo-vs-revenue diagnostic.
+and the customer-vs-revenue diagnostic.
 See `references/lifetime.md` for realized LTV, why the common lifetime
 estimate overstates, and right-censoring.
 
@@ -93,24 +93,17 @@ estimate overstates, and right-censoring.
 
 ## The three traps that matter most
 
-**1. Retention is computed on the starting cohort only.** New customers are
-excluded from the numerator *and* the denominator. Including new business makes
-both GRR and NRR meaningless as retention measures. This is the most common
-error in the whole list.
-
-**2. `1 / churn rate` is not expected lifetime.** It assumes churn is constant.
-Churn is almost never constant. It is usually highest early and declines with
-tenure. Applying a blended rate to a newly acquired customer uses a rate
-far below their real early risk and **overstates the value of new business**.
-This is why Morevy gives no lifetime estimate. Explain it only when the person asks how
-estimates work. Asked for lifetime value, give Morevy's realized figure, or say Morevy
-gives no estimate, with no formula.
-
-**3. Right-censoring flatters silently.** A cohort three months old has not had
-the chance to churn at month twelve. Averaging it with mature cohorts always
-moves retention in the flattering direction. Mark incomplete cohorts, exclude
-them from cross-cohort averages, and never state a figure for a month a cohort
-hasn't reached.
+1. **Retention counts the starting cohort only.** New customers are left out
+   of the top *and* the bottom. Counting new business makes GRR and NRR growth
+   measures, not retention. This is the most common error in the whole list.
+   See `references/retention.md`.
+2. **`1 / churn rate` is not expected lifetime.** It assumes churn is constant,
+   and it overstates the value of new business. This is why Morevy gives no
+   lifetime estimate. See `references/lifetime.md`.
+3. **Right-censoring flatters silently.** A young cohort has not had the chance
+   to churn later. Mark incomplete cohorts, leave them out of cross-cohort
+   averages, and never state a figure for a month a cohort hasn't reached.
+   See `references/lifetime.md`.
 
 ---
 
@@ -139,9 +132,10 @@ eleven months of churn.
   unstated rate policy puts currency movement into the waterfall as fake
   Growth and Contraction. A constant-currency treatment is required first.
 - **An estimate of future lifetime value.** Morevy's LTV is realized only. A
-  figure from churn, a retention curve or a margin is not Morevy's. Do not work
-  one out, and do not name a formula for one unless the person asks how
-  estimates work.
+  figure from churn, a retention curve or a margin is not Morevy's. Asked for
+  lifetime value, give Morevy's realized figure, or say Morevy gives no
+  estimate. Do not work one out, and do not name a formula for one unless the
+  person asks how estimates work.
 - **Benchmarks.** Most published NRR and churn figures state neither their
   window nor their treatment of new business, so they cannot be compared with
   yours. Put no other company's or industry figure beside one of yours, and
