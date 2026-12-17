@@ -1,7 +1,7 @@
 {
   "name": "morevy",
   "displayName": "Morevy",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Ask Claude about your recurring revenue. Morevy sends back checked figures for the months you choose.",
   "author": { "name": "Morevy", "url": "https://morevy.ai" },
   "license": "MIT",

@@ -1,12 +1,10 @@
-![Morevy. For the person who has to explain the number. The ARR rulebook your agents must follow. You own the math. AI explains it.](assets/cover.png)
-
 # Morevy - Plugins for AI tools
 
 **Morevy for Claude.** For the person who has to explain the number. You own the math. AI explains it.
 
 Reconciled SaaS metrics & revenue modeling.
 
-Version: 1.0.7 · License: MIT.
+Version: 1.0.8 · License: MIT.
 
 ## ❌ Without Morevy
 
