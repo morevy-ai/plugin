@@ -32,13 +32,13 @@ Do not ask the person a list of questions first. Morevy's replies hold what the 
 
 ## Pick from a list
 
-When you need the person to pick a workspace, a month, a time range, or a group, call `pick_report` if it is there, so the person picks from lists. If it is not there, or its reply holds no lists, show a short numbered list.
+When the person must pick a workspace, a month, a time range, or a group, call `pick_report` if it is there, so they pick from lists. If it is not there, or its reply holds no lists, show a short numbered list.
 
 - Put the likely choice first.
 - Use the value that matches the person's reply.
 - Do not make the person type a name or value that is in the list.
-- If there are many choices, show the most likely ones first and let the person narrow the list.
-- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one. A name the person gave is never swapped for their own workspace, or for a workspace they did not name: the figures guide says how to find it.
+- If there are many, show the likely ones first. Let the person narrow the list.
+- Ask only when this guide needs a choice that the message, or a default here, does not make clear. If only one choice fits, use it and say which one. A name the person gave is never swapped for their own workspace, or for one they did not name: the figures guide says how to find it.
 - Do not ask a list of questions before you start the work.
 
 When more than one choice is missing, ask for them together in one short message. Give each field its own short numbered list with a heading. Say how to answer, such as "Reply with one number for each field, like 1, 1, 1, 1."
@@ -71,7 +71,7 @@ When more than one choice is missing, ask for them together in one short message
 
 - Every total, change and rate on the other tabs is an Excel formula. It points at the cells on Actuals. Excel does every sum.
 - In the workbook, never add, subtract, round or work out a rate in your head, not even once. A formula can be checked.
-- Never type a number you worked out, and never hide one inside a formula, such as `=B5+45`. The only numbers a formula may hold are 0 and 1.
+- Never type a number you worked out. Never hide one inside a formula, such as `=B5+45`. The only numbers a formula may hold are 0 and 1.
 - One row, one formula. A row's formula is the same all the way across.
 - Where a formula would divide by zero, show a short reason in grey, such as "no start". Never show an error.
 - Use plain Excel parts that work everywhere: `SUM`, `IF`, `IFERROR`, `ISNUMBER`, `ABS`, `MAX`, `MIN`, `INDEX`, `MATCH` and `TEXT`.
@@ -198,7 +198,7 @@ Check these, for the whole business and for each group:
 5. The By period, Quarterly and TTM tabs end each month where Actuals ends.
 6. The last month: Ending MRR matches the month end from `get_month_movement`, to the cent. Its customers at the start, plus New and Returned, less Churn, make its end.
 7. Gross and net MRR retention worked out here match Morevy's own, to one place as sent: `=IF(TEXT(mine,"0.0%")=TEXT(Morevy,"0.0%"),0,1)` as the gap.
-8. Morevy's own checks of the month in focus, from the table's `month_checks`: if its ending adds up, and its overall check. Put both on the Checks tab beside the workbook's own, and show each result as the reply sends it. Give each a PASS or CHECK cell: PASS when Morevy's result is a pass, else CHECK. The ALL PASS cell reads those two cells too, so the file never says ALL PASS when Morevy's check did not.
+8. Morevy's own checks of the month in focus, from the table's `month_checks`: if its ending adds up, and its overall check. Put both on the Checks tab beside the workbook's own, and show each result as the reply sends it. Give each a PASS or CHECK cell: PASS when Morevy's result is a pass, else CHECK. The ALL PASS cell reads those two cells too. So the file never says ALL PASS when Morevy's check did not pass.
 
 Before you hand the file over, work its formulas out and read the Checks tab. Where you can run code, try a spreadsheet app, such as LibreOffice, before you decide you cannot. If a check reads CHECK, find the cell you copied wrong and fix it. Morevy's check totals show which group to look at. If it still does not pass, say so plainly in the file and in the chat. Never change a check to make it pass. Never add a row that forces two figures to agree. If no spreadsheet app can work the formulas out, do not say ALL PASS. Check the copied figures and totals by hand or with code, and say plainly that the Checks tab is not yet calculated.
 
@@ -241,7 +241,7 @@ Before you hand the file over, work its formulas out and read the Checks tab. Wh
 ## Making the file
 
 - Where you can run code, build the file with Python and openpyxl. Then give the person the .xlsx file.
-- openpyxl saves formulas, not their answers.
+- A file saved with `openpyxl` holds formulas, not their answers.
 - Check it the way Excel works it out. LibreOffice reads some formulas that Excel does not. If you can, open the file in Excel itself.
 - If you cannot, say the numbers show once Excel or Google Sheets opens the file. Say plainly that the file is not recalculated yet. Do not say the Checks tab reads ALL PASS unless you read it there.
 - If you cannot make a file, read `references/no-file.md`. Do what it says.
@@ -254,7 +254,7 @@ Read the file once more. Look for each of these.
 - One formula holds a whole range in a test. Give each month its own cell. Then use `MAX` and `MIN`.
 - A total adds up the groups. Use the whole business table from Morevy.
 - A sign is flipped on Churn. Keep each figure as sent.
-- The person had to type a workspace, month, time range, or group column from a list. Offer clickable or numbered choices. Use the value the person picked.
+- The person had to type a workspace, month, time range, or group column from a list. Offer choices to click or a numbered list. Use the value the person picked.
 - A check was changed so it would pass. Find the cell you copied wrong. Fix that cell.
 - A note says Morevy is wrong. First match your copy to the check totals.
 - A part month's Churn reads as customers who left. End the model at the month before. Say why.
@@ -265,8 +265,12 @@ Read the file once more. Look for each of these.
 ## Changing it, and handing it over
 
 - When the person asks for a change, such as more months or a new group, change the file and give it back. Keep every rule. For new months, call Morevy again.
-- When you hand it over, write the file line first. Say what the file is and that it opens on the Summary. For example: "The file is Morevy_model_2026-07_to_2026-09.xlsx, an Excel model that opens on the Summary." If you could not recalculate the file, put one short caveat sentence before or right after that line: "I could not recalculate it here, so the Checks tab is not yet calculated."
+- When you hand it over, write the file line first. Say what the file is and that it opens on the Summary. For example: "The file is Morevy_model_2026-07_to_2026-09.xlsx, an Excel model that opens on the Summary." If you could not work the file out, put one short line just before or after it: "I could not work it out here, so the Checks tab is not yet calculated."
 - Then say the months, the view, and where the figures came from.
-- Then say what the Checks tab shows: ALL PASS, or which check failed. If you could not recalculate the file, say that the Checks tab is not yet calculated, and give the hand-check ties: your copy matches Morevy's check totals, and each bridge ties. Put hand-check details after the file line and the months and view lines, never before the file line.
+- Then say what the Checks tab shows: ALL PASS, or which check failed. If you could not work the file out, say the Checks tab is not yet calculated. Then give the ties you checked by hand: your copy matches Morevy's check totals, and each bridge ties. Put those after the file line and the lines on months and view, never before the file line.
 - Name the tabs in one line or a short list. If there is a forecast, say it is the person's own.
-- End with the receipt line: Morevy · [month in focus in words] · covers [range, in words or as text months] · version "[name, or today's figures]" · [signed or draft, leave out if none] · Checks tab [ALL PASS, the check that failed, or not yet calculated]. Write the range as July 2026 to September 2026 or 2026-07 to 2026-09. The last part is the Checks tab's result, and it covers Morevy's own checks too. Write "not yet calculated" only when you could not recalculate. Never write ALL PASS unless you read it on the Checks tab.
+- End with the receipt line, in this shape:
+
+> Morevy · [the month in focus, in words] · covers [the range] · version "[the name, or today's figures]" · [signed or draft, left out if none] · Checks tab [ALL PASS, the check that failed, or not yet calculated]
+
+- Write the range as July 2026 to September 2026, or as 2026-07 to 2026-09. The last part is what the Checks tab shows, and it counts Morevy's own checks too. Write "not yet calculated" only when you could not work the file out. Never write ALL PASS unless you read it on the Checks tab.
