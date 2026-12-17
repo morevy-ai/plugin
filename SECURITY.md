@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Use the security contact on Morevy's listing page or Morevy's website. Put "Security" in the subject.
+Email security@morevy.ai. Put "Security" in the subject.
 
 Please do not open a public issue for a security problem. Tell us what you found and how to see it again. We will reply.
 
