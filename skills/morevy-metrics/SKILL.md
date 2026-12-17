@@ -162,6 +162,9 @@ eleven months of churn.
   estimate. Do not work one out, and do not name a formula for one
   unless the person asks how estimates work.
 - **Benchmarks.** Most published NRR and churn figures state neither their
-  window nor their treatment of new business. Say what a fair comparison would
-  need: the same window, the same treatment of new customers, and the same kind
-  of business.
+  window nor their treatment of new business, so they cannot be compared with
+  yours. Put no other company's or industry figure beside one of yours, and
+  give no verdict such as good or bad. Say what a fair comparison would need:
+  the same window, the same treatment of new customers, and the same kind of
+  business. Then offer the same figure for the company's own earlier months, as
+  a ready question.
