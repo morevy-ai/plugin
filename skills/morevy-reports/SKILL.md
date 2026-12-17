@@ -25,13 +25,13 @@ Do not ask the person a list of questions first. Morevy's replies hold what the 
 
 ## Pick from a list
 
-When you need the person to pick a workspace, a month, a time range, or a group, offer clickable choices if the chat can show them. If it cannot, show a short numbered list.
+When you need the person to pick a workspace, a month, a time range, or a group, call `pick_report` if it is there, so the person picks from lists. If it is not there, or its reply holds no lists, show a short numbered list.
 
 - Put the likely choice first.
 - Use the value that matches the person's reply.
 - Do not make the person type a name or value that is in the list.
 - If there are many choices, show the most likely ones first and let the person narrow the list.
-- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one.
+- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one. A name the person gave is never swapped for their own workspace, or for a workspace they did not name: the figures guide says how to find it.
 - Do not ask a list of questions before you start the work.
 
 When more than one choice is missing, ask for them together in one short message. Give each field its own short numbered list with a heading. Say how to answer, such as "Reply with one number for each field, like 1, 1, 1, 1."
@@ -61,9 +61,9 @@ Use only the few signs shown in the layouts, in the same places every time. Each
 
 - ⬆️ for a movement that adds money. ⬇️ for one that takes money away. Use them only in the "What moved" table, for the direction of a number Morevy sent. They never mean "getting better" or "getting worse".
 - ❓ before an open question. ➡️ before the next step.
-- 🟢 before Working and 🔴 before Needs a look.
+- 🟢 before Added money and 🔴 before Took money away. Like the arrows, they show which way money moved. They never mean good or bad.
 - These six are the only signs. Use the emoji, never a plain arrow or a plain question mark as a sign. Some screens do not show the plain ones.
-- A heading has no sign unless the layout shows one. A bullet under Working or Needs a look has no sign of its own. Never use a sign to rate the business.
+- A heading has no sign unless the layout shows one. A bullet under Added money or Took money away has no sign of its own. Never use a sign to rate the business.
 
 ## Rules for the numbers
 
@@ -108,12 +108,13 @@ End every report with one receipt line. Put it after the last part of the layout
 - The checks: "every check matches", or how many did not match, or "no checks sent".
 - The dot between the parts is punctuation, not a sign. Never turn the receipt into a score.
 - If the report shows two saved versions, give one receipt for each.
+- The receipt does not count toward a word limit.
 
 ## Layout: the monthly rundown
 
 Use for "how are we doing", "give me the rundown" or "give me a health check".
 
-> **[Month and year]: [the story in one short sentence. No score.]**
+> **[Month and year]: [what changed, in one short sentence. No score, and no good or bad.]**
 > Covers [first month] to [last month]. In focus: [month].
 >
 > **Key numbers**
@@ -122,12 +123,12 @@ Use for "how are we doing", "give me the rundown" or "give me a health check".
 >
 > Start [Starting] + New [New] + Returned [Returned] + Growth [Growth] − Contraction [Contraction] − Churn [Churn] = End [Ending]
 >
-> 🟢 **Working**
-> - [One line. A fact with Morevy's number.]
+> 🟢 **Added money**
+> - [One line. A movement that added money, with Morevy's number.]
 > - [Two bullets at most.]
 >
-> 🔴 **Needs a look**
-> - [One line. A fact with Morevy's number.]
+> 🔴 **Took money away**
+> - [One line. A movement that took money away, with Morevy's number.]
 > - [Two bullets at most.]
 >
 > **How firm is this number**
@@ -300,9 +301,9 @@ It has no table and no reason why. Every figure is copied. It says what MRR and 
 | A Left open rule with no reason | Quote the reason, word for word. |
 | A paragraph of your own after the layout's last part | Take it out. A doubt about a figure goes in one line under "How firm is this number" or "What the numbers can't tell". |
 | More than one block of next questions, or more than three | Keep one Ask next block, with three at most. |
-| An arrow on a line under Working or Needs a look | Take it off. The arrows are for the "What moved" table. |
+| An arrow on a line under Added money or Took money away | Take it off. The arrows are for the "What moved" table. |
 
 ## If something is missing
 
 - If the figures for a month are not worked out, say so. Do not write the report from other numbers.
-- Some numbers Morevy does not send. If the person wants one, say Morevy does not have it.
+- Some numbers Morevy does not send. If the person wants one, say Morevy does not have it. Then offer the nearest thing Morevy can answer, as the figures guide says.

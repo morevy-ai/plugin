@@ -45,27 +45,27 @@ Morevy's NRR is monthly. Say the window whenever you quote it.
 
 ---
 
-## Logo retention
+## Customer retention
 
-> Logo retention = (customers present at start still present at end)
->                  / customers at start
+> Customer retention = (customers present at start still present at end)
+>                      / customers at start
 
-Counts customers, ignores amounts.
+Morevy's name. Often called logo retention. Counts customers, ignores amounts.
 
 ### The diagnostic gap
 
 Report it alongside revenue retention, because the direction of the gap tells
 you something the individual numbers don't:
 
-- **Logo retention below revenue retention** means small customers are leaving.
-- **Logo retention above revenue retention** means large customers are shrinking.
+- **Customer retention below revenue retention** means small customers are leaving.
+- **Customer retention above revenue retention** means large customers are shrinking.
   If only NRR is reported, this does not show.
 
 ---
 
-## Churn rate
+## Customer churn rate
 
-> Churn rate = churned in period / customers at start of period
+> Customer churn rate = churned in period / customers at start of period
 
 The denominator is a real choice. Some use the average of start and end counts,
 which produces a **lower** number for a growing company. Both are defensible.

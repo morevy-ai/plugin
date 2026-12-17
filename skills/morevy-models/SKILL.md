@@ -32,13 +32,13 @@ Do not ask the person a list of questions first. Morevy's replies hold what the 
 
 ## Pick from a list
 
-When you need the person to pick a workspace, a month, a time range, or a group, offer clickable choices if the chat can show them. If it cannot, show a short numbered list.
+When you need the person to pick a workspace, a month, a time range, or a group, call `pick_report` if it is there, so the person picks from lists. If it is not there, or its reply holds no lists, show a short numbered list.
 
 - Put the likely choice first.
 - Use the value that matches the person's reply.
 - Do not make the person type a name or value that is in the list.
 - If there are many choices, show the most likely ones first and let the person narrow the list.
-- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one.
+- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one. A name the person gave is never swapped for their own workspace, or for a workspace they did not name: the figures guide says how to find it.
 - Do not ask a list of questions before you start the work.
 
 When more than one choice is missing, ask for them together in one short message. Give each field its own short numbered list with a heading. Say how to answer, such as "Reply with one number for each field, like 1, 1, 1, 1."
@@ -51,7 +51,7 @@ When more than one choice is missing, ask for them together in one short message
 - Morevy leaves out a row that is zero in every month, such as Unchanged. If the model needs that row, you may fill it with 0. Add a note that says Morevy left it out because it was zero.
 - If a reply's note says a month may be a part month, end the model at the month before it. Keep that month on Actuals as sent, marked as a part month. Leave it off every other tab.
 - Say why in a note on the Summary and the Record. A part month's Churn is the file running out, not customers leaving.
-- Some things Morevy does not send. If the person wants one, say Morevy does not have it.
+- Some things Morevy does not send. If the person wants one, say Morevy does not have it. Then offer the nearest thing Morevy can answer, as the figures guide says.
 
 ## Where Morevy's numbers go
 
@@ -138,7 +138,7 @@ The By period tab has these rows, in this order. The first bridge is the whole b
 
 The Summary is the first tab, in every model. It is what a busy person reads first.
 
-- At the top, one line reads the Checks tab: `="Ties to Morevy: "&Checks!C5`. Under it, put the last month end two ways: worked out here, and from Morevy.
+- At the top, one line reads the Checks tab's ALL PASS cell: `="Ties to Morevy: "&Checks!C5`. Under it, put the last month end two ways: worked out here, and from Morevy.
 - Then the headline figures for the last month. Each one is a formula over By period or Actuals.
 
 > MRR at month end
@@ -180,13 +180,13 @@ Put four charts on the Summary, under the takeaways. Draw each one from the By p
 
 The Checks tab ties the workbook's totals to Morevy's own totals, with formulas. It shows plainly when they do not match.
 
-- Put a tolerance cell at the top, in blue, set to 1. A check passes when its gap is under 1: under a dollar, or under one customer.
+- Put the tolerance in cell C3, in blue, set to 1. A check passes when its gap is under 1: under a dollar, or under one customer.
 - Morevy sends each figure to the cent, so a sum of many figures can be a few cents off. The tolerance covers that.
 - Give each check one row: what it checks, Morevy's figure, the workbook's figure, the gap, then PASS or CHECK.
 - The gap is a formula. A check over many months needs a gap row: one plain formula a month, and "no start" where a month has none. A bridge's Check row is one.
 - Then the check's gap is the largest gap in that row: `=MAX(MAX(row),-MIN(row))`. `MAX` and `MIN` pass over text in every app.
 - PASS or CHECK is a formula too: `=IF(ABS(gap)<tolerance,"PASS","CHECK")`. Wrap it in `IFERROR` so a check that breaks reads CHECK, not blank.
-- At the top, one cell reads ALL PASS when all checks pass. It reads ATTENTION when one fails.
+- Cell C5 reads ALL PASS when all checks pass. It reads ATTENTION when one fails. The Summary and the other tabs point at C5, so keep it there.
 - Put a line at the top of each other tab. It reads the Checks tab, and warns when a check fails.
 
 Check these, for the whole business and for each group:
@@ -200,7 +200,7 @@ Check these, for the whole business and for each group:
 7. Gross and net MRR retention worked out here match Morevy's own, to one place as sent: `=IF(TEXT(mine,"0.0%")=TEXT(Morevy,"0.0%"),0,1)` as the gap.
 8. Morevy's own checks of the month in focus, from the table's `month_checks`: if its ending adds up, and its overall check. Put both on the Checks tab beside the workbook's own, and show each result as the reply sends it. Give each a PASS or CHECK cell: PASS when Morevy's result is a pass, else CHECK. The ALL PASS cell reads those two cells too, so the file never says ALL PASS when Morevy's check did not.
 
-Before you hand the file over, work its formulas out and read the Checks tab when a spreadsheet app can do it. If a check reads CHECK, find the cell you copied wrong and fix it. Morevy's check totals show which group to look at. If it still does not pass, say so plainly in the file and in the chat. Never add a row that forces two figures to agree. If no spreadsheet app can work the formulas out, do not say ALL PASS. Check the copied figures and totals by hand or with code, and say plainly that the Checks tab is not yet calculated.
+Before you hand the file over, work its formulas out and read the Checks tab. Where you can run code, try a spreadsheet app, such as LibreOffice, before you decide you cannot. If a check reads CHECK, find the cell you copied wrong and fix it. Morevy's check totals show which group to look at. If it still does not pass, say so plainly in the file and in the chat. Never change a check to make it pass. Never add a row that forces two figures to agree. If no spreadsheet app can work the formulas out, do not say ALL PASS. Check the copied figures and totals by hand or with code, and say plainly that the Checks tab is not yet calculated.
 
 ## Names typed by other people
 

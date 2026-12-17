@@ -21,4 +21,4 @@ Use these inputs on Inputs when they fit:
 > Growth from existing customers, monthly rate
 > Contraction, monthly rate
 
-A churn or contraction rate is a size, so its formula uses `ABS`. The Model puts the minus back. Use `ABS` nowhere else.
+A churn or contraction rate is a size, so its formula uses `ABS`. The Model puts the minus back. Use `ABS` nowhere else in the forecast. The Checks tab still uses it to measure each gap.

@@ -28,7 +28,7 @@ These rules hold in this file. You do not need another guide for them.
 - MRR leaves out one-time fees, project work and usage above a commitment.
 - When you need the person to pick a workspace, a month, a time range, or a group, offer choices. See "Pick from a list" below.
 
-No accounting body defines NRR, GRR, logo retention, an ARR bridge or the quick
+No accounting body defines NRR, GRR, customer retention, an ARR bridge or the quick
 ratio. There is no FASB, IASB or AICPA standard for any of them. They are
 conventions, and anyone claiming a "standard" definition is asserting one.
 
@@ -43,13 +43,13 @@ when a buyer, a board member or an auditor checks them.
 
 ## Pick from a list
 
-When you need the person to pick a workspace, a month, a time range, or a group, offer clickable choices if the chat can show them. If it cannot, show a short numbered list.
+When you need the person to pick a workspace, a month, a time range, or a group, call `pick_report` if it is there, so the person picks from lists. If it is not there, or its reply holds no lists, show a short numbered list.
 
 - Put the likely choice first.
 - Use the value that matches the person's reply.
 - Do not make the person type a name or value that is in the list.
 - If there are many choices, show the most likely ones first and let the person narrow the list.
-- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one.
+- Ask only when this guide needs the person to choose and the choice is not clear from the message or a default in this guide. If only one choice fits, use it and say which one. A name the person gave is never swapped for their own workspace, or for a workspace they did not name: the figures guide says how to find it.
 - Do not ask a list of questions before you start the work.
 
 When more than one choice is missing, ask for them together in one short message. Give each field its own short numbered list with a heading. Say how to answer, such as "Reply with one number for each field, like 1, 1, 1, 1."
@@ -81,7 +81,7 @@ A total of their bills is cash billed, not lifetime value,
 so do not offer it as one.
 
 See `references/retention.md` for retention in detail, the three NRR windows
-and the logo-vs-revenue diagnostic.
+and the customer-vs-revenue diagnostic.
 See `references/lifetime.md` for realized LTV, why the common lifetime
 estimate overstates, and right-censoring.
 
@@ -100,7 +100,7 @@ if revenue ties and the customer count doesn't, a customer is in two buckets at 
 Both must be exact. A tolerance may cover rounding under one unit, a dollar or a
 customer. It never covers a missing row or a wrong sign.
 
-See `references/movement.md` for what each movement means.
+See `references/movement.md` for what each movement means, and the quick ratio.
 
 ---
 
@@ -115,24 +115,17 @@ Show the formula and the amounts Morevy sent. Give no verdict.
 
 ## The three traps that matter most
 
-**1. Retention is computed on the starting cohort only.** New customers are
-excluded from the numerator *and* the denominator. Including new business makes
-both GRR and NRR meaningless as retention measures. This is the most common
-error in the whole list.
-
-**2. `1 / churn rate` is not expected lifetime.** It assumes churn is constant.
-Churn is almost never constant. It is usually highest early and declines with
-tenure. Applying a blended rate to a newly acquired customer uses a rate
-far below their real early risk and **overstates the value of new business**.
-This is why Morevy gives no lifetime estimate. Explain it only when the person asks how
-estimates work. Asked for lifetime value, give Morevy's realized figure, or say Morevy
-gives no estimate, with no formula.
-
-**3. Right-censoring flatters silently.** A cohort three months old has not had
-the chance to churn at month twelve. Averaging it with mature cohorts always
-moves retention in the flattering direction. Mark incomplete cohorts, exclude
-them from cross-cohort averages, and never state a figure for a month a cohort
-hasn't reached.
+1. **Retention counts the starting cohort only.** New customers are left out
+   of the top *and* the bottom. Counting new business makes GRR and NRR growth
+   measures, not retention. This is the most common error in the whole list.
+   See `references/retention.md`.
+2. **`1 / churn rate` is not expected lifetime.** It assumes churn is constant,
+   and it overstates the value of new business. This is why Morevy gives no
+   lifetime estimate. See `references/lifetime.md`.
+3. **Right-censoring flatters silently.** A young cohort has not had the chance
+   to churn later. Mark incomplete cohorts, leave them out of cross-cohort
+   averages, and never state a figure for a month a cohort hasn't reached.
+   See `references/lifetime.md`.
 
 ---
 
@@ -160,8 +153,11 @@ eleven months of churn.
   that means nothing. Refuse and say why. Even with FX rates applied, an
   unstated rate policy puts currency movement into the waterfall as fake
   Growth and Contraction. A constant-currency treatment is required first.
-- **An estimate of future lifetime value.** Morevy's is realized. The second
-  trap above says why. Do not offer one.
+- **An estimate of future lifetime value.** Morevy's LTV is realized only. A
+  figure from churn, a retention curve or a margin is not Morevy's. Asked for
+  lifetime value, give Morevy's realized figure, or say Morevy gives no
+  estimate. Do not work one out, and do not name a formula for one unless the
+  person asks how estimates work.
 - **Benchmarks.** Most published NRR and churn figures state neither their
   window nor their treatment of new business. Say what a fair comparison would
   need: the same window, the same treatment of new customers, and the same kind
