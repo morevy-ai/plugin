@@ -2,7 +2,7 @@
 
 # Movement components
 
-Six mutually exclusive buckets. Every customer lands in exactly one per period.
+Six mutually exclusive buckets. Every customer with revenue last period or this period lands in exactly one.
 
 | Component | Definition |
 |---|---|
@@ -23,3 +23,14 @@ changes segment can appear in both too.
 
 Use the unsegmented waterfall for any total. Never add up the segments to make
 one.
+
+---
+
+## Quick ratio
+
+> Quick ratio = (New + Growth) / (Contraction + Churn)
+
+Growth generated per unit of loss.
+
+Selling harder raises the top of the ratio. Only keeping customers, and
+stopping them paying less, lowers the bottom.

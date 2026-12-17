@@ -2,17 +2,15 @@
 
 # A forecast, when the person asks for one
 
-- A forecast is the person's own, not Morevy's. Put it in its own tabs, called Inputs and Model, and label it as theirs.
-- Build one only if the person asks. Never write it on Actuals or By period.
 - Put the word Forecast at the top of each forecast column.
-- At the top of Inputs and Model, write: "Your own settings. Not Morevy's figures."
-- On Inputs, start each setting from Morevy's months with a formula. Write beside it, in grey, how it was worked out. The person may type over it.
+- At the top of Inputs and Model, write: "Your own assumptions. Not Morevy's figures."
+- On Inputs, start each input from Morevy's months with a formula. Write beside it, in grey, how it was worked out. The person may type over it.
 - The Model starts where Actuals ends. Each month starts at the month before's Ending.
 - Unchanged is held at zero in a forecast. It is what is left over after a month is counted.
 - For more than one case, put Base, Upside and Downside side by side on Inputs. One yellow cell picks the case. The Model reads it with `INDEX` and `MATCH`.
 - In the chat, call it their forecast. Never say Morevy made it.
 
-Use these settings on Inputs when they fit:
+Use these inputs on Inputs when they fit:
 
 > New customers per month
 > MRR per new customer
@@ -23,4 +21,4 @@ Use these settings on Inputs when they fit:
 > Growth from existing customers, monthly rate
 > Contraction, monthly rate
 
-A churn or contraction rate is a size, so its formula uses `ABS`. The Model puts the minus back. Use `ABS` nowhere else.
+A churn or contraction rate is a size, so its formula uses `ABS`. The Model puts the minus back. Use `ABS` nowhere else in the forecast. The Checks tab still uses it to measure each gap.

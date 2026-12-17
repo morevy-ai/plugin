@@ -65,14 +65,3 @@ Rules:
 
 This is the single easiest way for a retention chart to be quietly wrong, and
 it is the first thing a diligence process checks.
-
----
-
-## Quick ratio
-
-> Quick ratio = (New + Growth) / (Contraction + Churn)
-
-Growth generated per unit of loss.
-
-Selling harder raises the top of the ratio. Only keeping customers, and
-stopping them paying less, lowers the bottom.
