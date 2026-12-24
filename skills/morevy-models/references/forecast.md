@@ -5,15 +5,16 @@
 - Put the word Forecast at the top of each forecast column.
 - At the top of Inputs and Model, write: "Your own assumptions. Not Morevy's figures."
 - On Inputs, start each input from Morevy's months with a formula. Write beside it, in grey, how it was worked out. The person may type over it.
-- The Model starts where Actuals ends. Each month starts at the month before's Ending.
+- The Model starts where the model's months end. After a part month, that is the last whole month. Each month starts at the month before's Ending.
+- Leave a part month out of every average.
 - Unchanged is held at zero in a forecast. It is what is left over after a month is counted.
 - For more than one case, put Base, Upside and Downside side by side on Inputs. One yellow cell picks the case. The Model reads it with `INDEX` and `MATCH`.
 - In the chat, call it their forecast. Never say Morevy made it.
 - Give each movement a row: Beginning, New, Returned, Growth, Contraction, Churn, Ending.
 - If the model is split by a group column, give each group its own rows. The whole business's Ending is the groups' Endings added up.
 - Forecast New and Returned in dollars. Start from the average of the last twelve months. Then scale it by how that calendar month ran in past years.
-- To scale it, take that calendar month's average over the last three years. Divide it by the average of all the months in those years.
-- Forecast Growth, Contraction and Churn each as a share of Beginning MRR. For each calendar month, use that month's share over the last three years.
+- To scale it, take that calendar month's average over the last three years. Divide it by the average of all the months in those years. If that average is zero, the scale is 1. Use `IF`, so the cell stays a number.
+- Forecast Growth, Contraction and Churn each as a share of Beginning MRR. For each calendar month, use that month's share over the last three years. Where Beginning MRR is zero, the share is 0, from the same kind of `IF`.
 - A Contraction or Churn share is a size, so its formula uses `ABS`. The Model puts the minus back.
 - Put the twelve, the three and the six in blue cells on Inputs. A formula still holds no number but 0 and 1.
 - With under 36 months, use no seasons. Use the last six months, flat. Say so on Inputs.
