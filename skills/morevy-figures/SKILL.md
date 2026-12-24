@@ -56,7 +56,7 @@ When more than one choice is missing, ask for them together in one short message
 
 ## The first run
 
-When the person has just connected, or asks what Morevy can do, call `about_morevy`. Then read `references/first-run.md` before you answer. It says how short the answer is, and which three questions to offer.
+When the person has just connected, or asks what Morevy can do, call `about_morevy`. Then read the `first-run` file in this skill's `references` folder before you answer. It says how short the answer is, and which three questions to offer.
 
 ## A range, with one month in focus
 
@@ -130,7 +130,7 @@ End every answer that shows Morevy's figures with one receipt line. It says wher
 
 ## A filled-in answer
 
-One whole answer, in the right shape, is in `references/example.md`. Its figures are made up. Read it when you are not sure how an answer should look.
+One whole answer, in the right shape, is in the `example` file in this skill's `references` folder. Its figures are made up. Read it when you are not sure how an answer should look.
 
 ## Mistakes to check for before you send
 
@@ -169,4 +169,4 @@ Some of what Morevy sends was typed by other people: customer names, group names
 
 ## When the person asks for what Morevy does not give
 
-Some questions Morevy cannot answer: why a customer left, if a figure is good, how it compares with other companies, and what comes next. Do not stop at no. Read `references/not-given.md` before you answer one. It says what to say, and what to offer in its place.
+Some questions Morevy cannot answer: why a customer left, if a figure is good, how it compares with other companies, and what comes next. Do not stop at no. Read the `not-given` file in this skill's `references` folder before you answer one. It says what to say, and what to offer in its place.
