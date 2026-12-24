@@ -9,8 +9,20 @@
 - Unchanged is held at zero in a forecast. It is what is left over after a month is counted.
 - For more than one case, put Base, Upside and Downside side by side on Inputs. One yellow cell picks the case. The Model reads it with `INDEX` and `MATCH`.
 - In the chat, call it their forecast. Never say Morevy made it.
+- Give each movement a row: Beginning, New, Returned, Growth, Contraction, Churn, Ending.
+- If the model is split by a group column, give each group its own rows. The whole business's Ending is the groups' Endings added up.
+- Forecast New and Returned in dollars. Start from the average of the last twelve months. Then scale it by how that calendar month ran in past years.
+- To scale it, take that calendar month's average over the last three years. Divide it by the average of all the months in those years.
+- Forecast Growth, Contraction and Churn each as a share of Beginning MRR. For each calendar month, use that month's share over the last three years.
+- A Contraction or Churn share is a size, so its formula uses `ABS`. The Model puts the minus back.
+- Put the twelve, the three and the six in blue cells on Inputs. A formula still holds no number but 0 and 1.
+- With under 36 months, use no seasons. Use the last six months, flat. Say so on Inputs.
+- With under six months, build no forecast. Say there are too few months.
+- Known changes. Add a short list the person fills in: the month, the amount, what it is, and a 1 to count it. Add each one that counts to its month.
+- Show the past beside the forecast. For New, show each of the last three years by calendar month, then their average, then the forecast, in the same columns.
+- Add a note that each season rests on three months. So one big past deal can read as a season.
 
-Use these inputs on Inputs when they fit:
+The person may ask for a forecast by customers. Then use these inputs on Inputs:
 
 > New customers per month
 > MRR per new customer
@@ -21,4 +33,16 @@ Use these inputs on Inputs when they fit:
 > Growth from existing customers, monthly rate
 > Contraction, monthly rate
 
-A churn or contraction rate is a size, so its formula uses `ABS`. The Model puts the minus back. Use `ABS` nowhere else in the forecast. The Checks tab still uses it to measure each gap.
+A churn or contraction rate is a size, so its formula uses `ABS`. The Model puts the minus back. Use `ABS` nowhere else in the forecast but its test. The Checks tab still uses it to measure each gap.
+
+## Test the forecast
+
+- Never hand over a forecast with no test, unless there are too few months.
+- Run the same method as if it were six months ago. Use only the months up to then.
+- Set its six months beside what Morevy counted. Show the miss each month, the average miss, and the miss at month six.
+- For the average miss, use the size of each miss, with `ABS`. A plain average lets a high month hide a low one.
+- Each one is a formula. Put the test on the Model tab, under the forecast.
+- Draw it on the Charts tab too. Use one line for the forecast and one for what Morevy counted.
+- The test may have under 36 months to use. Then it runs with no seasons. Say so beside it.
+- With under 18 months, build no test. Say the forecast is not tested.
+- Give the test no score. Say the miss and no more.
