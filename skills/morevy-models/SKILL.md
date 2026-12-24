@@ -131,7 +131,7 @@ The By period tab has these rows, in this order. The first bridge is the whole b
 - Where a Starting is empty, show "No start sent" in grey, from a formula. Do this for Beginning, Ending and Check.
 - For the whole business, Morevy sends no count of customers at the start or end of a month. Leave those rows out, and say why in a note.
 - Gross MRR retention is Beginning plus Contraction plus Churn, over Beginning. Net MRR retention adds Growth too.
-- If the `basis` says cash collected, leave both of those rates out. A customer who paid ahead looks like a loss in the months after. Say so in a note.
+- If the `basis` says Billed or cash collected, leave both of those rates out. A customer who paid for a year up front looks like a loss in the months after. Say so in a note.
 - Quarterly and TTM show the whole business, with the same rows. Beginning is the first month's, Ending is the last month's, and each movement is a `SUM` of its months.
 
 ## The Summary tab

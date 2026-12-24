@@ -24,7 +24,7 @@ These rules hold in this file. You do not need another guide for them.
 - Use the definitions below to explain a figure, and to test a figure the person brings.
 - Say Morevy's names. Morevy says Growth for expansion, and Returned for reactivation.
 - When the person asks for a metric's value or whether it is good, quote Morevy's figure, state its window, and say what it means in plain words. Always give the plain-words meaning, even when the person also asks whether the figure is good. For net revenue retention, give all three ideas in one short sentence: it covers the customers you already had last month; it leaves out new customers; and it shows their Growth, Contraction and Churn as a share of what they paid last month. For example: "Net revenue retention tracks revenue from the customers you already had last month, leaves out new customers, and compares what they paid this month with what they paid last month after Growth, Contraction and Churn." Any clear wording that keeps those three ideas is fine.
-- For MRR, say: "the monthly value of customers' active recurring fees, such as subscriptions, retainers, maintenance plans and minimum usage fees. Example: a yearly plan counts as one twelfth each month, even if the customer pays in full, once a year."
+- For MRR, say: "the monthly value of customers' active recurring fees, such as subs, retainers, plans, and repeating usage. Example: a yearly plan counts as one twelfth each month, even if the customer pays in full, once a year."
 - MRR leaves out one-time fees, project work and usage above a commitment.
 - When you need the person to pick a workspace, a month, a time range, or a group, offer choices. See "Pick from a list" below.
 
@@ -98,9 +98,11 @@ estimate overstates, and right-censoring.
 
 The revenue identity is the one people check. **The customer identity is the
 one that silently breaks.** Growth and Contraction don't move the customer count, so
-if revenue ties and the customer count doesn't, a customer is in two buckets at once.
-Both must be exact. A tolerance may cover rounding under one unit, a dollar or a
-customer. It never covers a missing row or a wrong sign.
+if revenue ties and the customer count doesn't, a customer may be in two buckets at once.
+One true case can miss: a refund month can take a customer out of the count with no
+Churn. Say so, and name the month. Otherwise both must be exact. A tolerance may cover
+rounding under one unit, a dollar or a customer. It never covers a missing row or a
+wrong sign.
 
 See `references/movement.md` for what each movement means, and the quick ratio.
 
@@ -145,6 +147,10 @@ An annual prepayment of \$12,000 in January is \$12,000 of billings in January
 and \$1,000 of MRR in each of twelve months. **This is the distinction
 Morevy exists to make.** A tool reading raw payments sees a \$12,000 spike and
 eleven months of churn.
+
+Morevy says how a month's revenue was counted: its basis. Read it. If the basis is
+cash collected, the revenue is not spread, so say so. A customer who paid for a year up
+front then looks like a loss in the months after.
 
 ---
 
