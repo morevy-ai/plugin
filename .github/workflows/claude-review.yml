@@ -11,6 +11,8 @@ on:
 
 jobs:
   review:
+    # Dependabot pull requests cannot read the repo secret, so the review would fail.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
