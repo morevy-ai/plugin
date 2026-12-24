@@ -241,6 +241,9 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
     as_paid = bool(re.search(r"billed|cash collected", basis, re.I))
     retention = {row["label"]: row.get("current") for g in metrics.get("groups", []) for row in g.get("rows", [])}
     their_grr, their_nrr = retention.get("Gross revenue retention"), retention.get("Net revenue retention")
+    if metrics and metrics.get("period") != shown[-1]:
+        their_grr = their_nrr = None
+        said.append("get_month_metrics is not for the model's last month, so the file leaves out Morevy's own retention.")
     deferred = next((f.get("amount") for f in (movement.get("context") or {}).get("flags", []) if f.get("kind") == "deferred_beyond_file"), None) if same_month else None
 
     summary = book.sheet("Summary", front=True)
@@ -301,9 +304,11 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
         book.text(actuals, row, col, words, colour="FFFFFF", bold=True)
     row += 1
     own: dict[str, int] = {}
+    counted: dict[str, bool] = {}
     for sent in movement["rows"]:
         name = OTHER_NAMES.get(sent["label"], sent["label"])
         own[name] = row
+        counted[name] = isinstance(sent.get("count"), (int, float))
         book.text(actuals, row, 1, name)
         book.text(actuals, row, 2, sent["label"])
         book.typed(actuals, row, 3, sent.get("amount"), MONEY)
@@ -342,6 +347,9 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
         book.section(actuals, row, f"Who moved in {month_words(movement['period'])}, from get_movement_drivers", width)
         row += 1
         for d in drivers:
+            if d.get("period") != movement["period"]:
+                said.append(f"A customer list is not for {month_words(movement['period'])}, so the file leaves it out.")
+                continue
             name = OTHER_NAMES.get(d["leg"], d["leg"])
             entry = {"name": name, "sent": d["leg"], "cut": bool(d.get("cut_short")), "first": row + 1}
             book.text(actuals, row, 1, name, bold=True)
@@ -397,10 +405,13 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
             else:
                 book.link(period, row, 2 + i, f"={a}", MONEY)
         row += 1
+        holed: set[str] = set()
         for name in sent:
             rows[name] = row
             book.text(period, row, 1, name)
             holes = any(table.cell("revenue", group, name, m) is None for m in shown)
+            if holes:
+                holed.add(name)
             for i in range(n):
                 a = A("revenue", group, name, i)
                 if holes:
@@ -427,7 +438,11 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
 
         def add(names: list[str], c: str) -> str:
             cells = [f"{c}{rows[m]}" for m in names if m in rows]
-            return "+".join(cells) if cells else "0"
+            if not cells:
+                return "0"
+            empty = "*".join(f"ISNUMBER({c}{rows[m]})" for m in names if m in holed)
+            total = f"SUM({','.join(cells)})"
+            return f'IF({empty}*1>0,{total},"not sent")' if empty else total
 
         for key, label, names in (("net", "Net MRR added", moved), ("in", "Inflow", ["New", "Returned", "Growth"]), ("out", "Outflow", ["Contraction", "Churn"])):
             rows[key] = row
@@ -512,7 +527,7 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
     book.text(period, row, 1, "An earlier month with a change at least as big")
     for i in range(n):
         c, z = L(2 + i), f"${L(2 + last)}$"
-        book.calc(period, row, 2 + i, f"=IF({c}{place}<{z}{place},IF(ABS({c}{w['net']})>=ABS({z}{w['net']}),{c}{place},0),0)", COUNT)
+        book.calc(period, row, 2 + i, f"=IFERROR(IF({c}{place}<{z}{place},IF(ABS({c}{w['net']})>=ABS({z}{w['net']}),{c}{place},0),0),0)", COUNT)
     row += 1
 
     # ---------------------------------------------------------------- Quarterly and TTM: the whole business
@@ -607,6 +622,8 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
 
     tie(whole, None, "The whole business")
     each("By period: each month's Ending MRR against Morevy's Ending", [f"={P(w['check'], i)}" for i in range(n)])
+    if "ccheck" in w:
+        each("The whole business: customers at the start, plus New and Returned, less Churn, make the end", [f"={P(w['ccheck'], i)}" for i in range(n)], COUNT)
     if grouped:
         for group, rows in by_group.items():
             tie(grouped, group, f"Group {grouped.groups.index(group) + 1}")
@@ -619,7 +636,7 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
             for i in range(n):
                 sent = "*".join(f"ISNUMBER({A('revenue', g, name, i)})" for g in [None] + holes)
                 total = "+".join(A("revenue", g, name, i) for g in grouped.groups)
-                gaps.append(f'=IF({sent}=1,{total}-{A("revenue", None, name, i)},"no start")')
+                gaps.append(f'=IF({sent}*1>0,{total}-{A("revenue", None, name, i)},"no start")')
             each(f"The groups' {name} add up to the whole business, each month", gaps)
     one("By period ends where Actuals ends", f"={A('revenue', None, 'Ending', last)}", f"={P(w['end'], last)}", "={t}-{m}")
     if q_rows:
@@ -631,7 +648,7 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
     reported = f"=Actuals!C{fixed_rows['Month end, as Morevy reports it']}"
     if movement["period"] == shown[last]:
         one(f"{month_words(shown[last])}: Ending MRR against the month end from get_month_movement", reported, f"={P(w['end'], last)}", "={t}-{m}")
-        if all(k in own for k in ("Starting", "New", "Returned", "Churn", "Ending")):
+        if all(counted.get(k) for k in ("Starting", "New", "Returned", "Churn", "Ending")):
             one(f"{month_words(shown[last])}: customers at the start, plus New and Returned, less Churn, make the end", f"=Actuals!D{own['Ending']}", f"=Actuals!D{own['Starting']}+Actuals!D{own['New']}+Actuals!D{own['Returned']}-Actuals!D{own['Churn']}", "={t}-{m}", COUNT)
         if not as_paid:
             for key, label in (("grr", "Gross revenue retention, Morevy's own"), ("nrr", "Net revenue retention, Morevy's own")):
@@ -714,13 +731,13 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
         if figure is None:
             book.note(summary, top + 1, col, "not enough months")
         else:
-            book.calc(summary, top + 1, col, figure, fmt, bold=True, size=16, align="left")
+            book.calc(summary, top + 1, col, f'=IFERROR({figure[1:]},"not sent")', fmt, bold=True, size=16, align="left")
         if under:
             book.calc(summary, top + 2, col, under, RATE, colour=GREY, size=9, align="left")
         summary.row_dimensions[top + 1].height = 24
     row += 1 + 4 * ((len(tiles) + 3) // 4)
     rest = []
-    if movement["period"] == shown[last] and "Starting" in own:
+    if movement["period"] == shown[last] and counted.get("Starting") and counted.get("Ending"):
         rest += [("Customers at the start", f"=Actuals!D{own['Starting']}", COUNT), ("Customers at the end", f"=Actuals!D{own['Ending']}", COUNT)]
     for label, short in (("Gross revenue retention, Morevy's own", "Gross revenue retention"), ("Net revenue retention, Morevy's own", "Net revenue retention")):
         if label in fixed_rows and not as_paid:
@@ -752,7 +769,7 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
         for col, key, colour in series:
             c = L(col)
             book.link(summary, r, col, f"={P(w[key], i)}", MONEY)
-            book.calc(summary, r, col + 1, f'=IF({c}${big_row}=0,"",REPT("█",ROUND($B${wide_row}*ABS({c}{r})/{c}${big_row},0)))', colour=colour, size=9)
+            book.calc(summary, r, col + 1, f'=IFERROR(IF({c}${big_row}=0,"",REPT("█",ROUND($B${wide_row}*ABS({c}{r})/{c}${big_row},0))),"")', colour=colour, size=9)
     row = last_m + 2
     # The takeaways: each a sentence made by a formula, so it can never disagree with the sheet.
     book.section(summary, row, "The takeaways", sw)
@@ -769,9 +786,9 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
     if n > 2:
         span = f"'By period'!{L(2)}{as_big}:{L(1 + n)}{as_big}"
         names = f"'By period'!{L(2)}5:{L(1 + n)}5"
-        takeaways.append(f'=IF(MAX({span})=0,"Net MRR added moved more than in any earlier month in this file.","Net MRR added moved more than in any month since "&INDEX({names},1,MAX({span}))&".")')
+        takeaways.append(f'=IF(ISNUMBER({P(w["net"], last)}),IF(MAX({span})=0,"Net MRR added moved more than in any earlier month in this file.","Net MRR added moved more than in any month since "&INDEX({names},1,MAX({span}))&"."),"")')
     for sentence in takeaways:
-        book.calc(summary, row, 1, sentence)
+        book.calc(summary, row, 1, f'=IFERROR({sentence[1:]},"")')
         row += 1
     row += 1
     if listed and same_month:
@@ -822,7 +839,8 @@ def build(figures: dict, out: str | None) -> tuple[str, list[str]]:
             book.link(summary, row, 2, f"={P(rows['end'], last)}", MONEY)
             book.calc(summary, row, 3, f'=IFERROR(B{row}/{end_l},"")', RATE)
             if n > 12:
-                book.calc(summary, row, 4, f"={P(rows['end'], last)}-{P(rows['end'], last - 12)}", MONEY)
+                now, then = P(rows["end"], last), P(rows["end"], last - 12)
+                book.calc(summary, row, 4, f'=IF(ISNUMBER({now})*ISNUMBER({then})>0,{now}-{then},"no start")', MONEY)
             else:
                 book.note(summary, row, 4, "not enough months")
             if "cend" in rows:
