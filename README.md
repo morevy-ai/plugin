@@ -4,7 +4,7 @@
 
 Reconciled SaaS metrics & revenue modeling.
 
-Version: 1.1.1 · License: MIT.
+Version: 1.1.2 · License: MIT.
 
 ## ❌ Without Morevy
 

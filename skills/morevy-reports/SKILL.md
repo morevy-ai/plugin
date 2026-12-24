@@ -135,7 +135,7 @@ Use for "how are we doing", "give me the rundown" or "give me a health check".
 > - [Rules: a rule left open first, with ❓ before it; then a new or changed rule. One line each. Quote the question, answer and reason word for word.]
 > - ["Other rules are the same as before." when you leave out an old unchanged rule. "Same rules as before." when no rule is open or changed. "No one has set a rule for this month." when Morevy sent no rules and no owner's answers.]
 > - [Owner's answer: an owner's answer to a Morevy question. See "Rules for the rules".]
-> - [Flag: a flag Morevy sent on the month, with its amount. One line each. Two at most, the biggest amount first.]
+> - [Flag: a flag Morevy sent on the month, with its amount if it has one. One line each. Two at most, the biggest amount first.]
 > - [Checks: Morevy's checks, in a few words. Say plainly if a check did not match.]
 > - Basis: [the basis Morevy sent, in plain words. For example: "recurring revenue, with yearly plans spread across the year".]
 >
@@ -162,7 +162,7 @@ If a rate cell also says what Churn means, put that after the one-month window. 
 
 If the Morevy card shows, leave Ending and Net change out of Key numbers. The card has them. Keep the rest.
 
-Morevy may flag something on the month, such as a movement bigger than usual. Show each flag under "How firm is this number", with Morevy's amount. Use the words Morevy gives for the flag, in its `says` field. Do not say what it means for the business. Leave out a flag with no words. If Morevy sent no flag, leave the line out.
+Morevy may flag something on the month, such as a movement bigger than usual. Show its flags under "How firm is this number": two at most, the biggest amount first. Give Morevy's amount where it sent one. A flag with no amount comes after those with one, and shows no amount. Use the words Morevy gives for the flag, in its `says` field. Do not say what it means for the business. Leave out a flag with no words. If Morevy sent no flag, leave the line out.
 
 Write only the movements the reply sent in the identity line. It shows the month ties together. Put it right under the Key numbers table. A blank line between them is fine. Nothing else goes between the table and the line.
 
@@ -212,7 +212,7 @@ Use for "what happened", "explain the month" or "what changed and who drove it".
 > - Changed: [a new or changed rule, quoted with its question, answer and reason.]
 > - ["Other rules are the same as before." when you leave out an old unchanged rule. "Same rules as before." when no rule is open or changed. "No one has set a rule for this month." when Morevy sent no rules and no owner's answers.]
 > - Owner's answer: [an owner's answer to a Morevy question. See "Rules for the rules".]
-> - Flag: [a flag Morevy sent on the month, with its amount. One line each. Two at most, the biggest amount first.]
+> - Flag: [a flag Morevy sent on the month, with its amount if it has one. One line each. Two at most, the biggest amount first.]
 > - Checks: [Morevy's checks, in a few words. Say plainly if a check did not match.]
 >
 > Morevy · [month] · covers [range] · version "[name]" · [signed or draft] · [checks]
@@ -228,7 +228,7 @@ In the Who drove it table, show every row Morevy sent: each customer by name, an
 
 The headline and What moved already show the month ties. So leave the identity line out. Where the card takes their place, add the line, so the start is on the page.
 
-Morevy may flag something on the month, such as a movement bigger than usual. Show each flag under "How firm is this number", with Morevy's amount. Use the words Morevy gives for the flag, in its `says` field. Do not say what it means for the business. Leave out a flag with no words. If Morevy sent no flag, leave the line out.
+Morevy may flag something on the month, such as a movement bigger than usual. Show its flags under "How firm is this number": two at most, the biggest amount first. Give Morevy's amount where it sent one. A flag with no amount comes after those with one, and shows no amount. Use the words Morevy gives for the flag, in its `says` field. Do not say what it means for the business. Leave out a flag with no words. If Morevy sent no flag, leave the line out.
 
 ## Layout: the plain note
 
@@ -248,7 +248,7 @@ Use for "explain this to my boss" or "write an update for someone who is not a n
 
 Leave the rules out of the plain note, unless Morevy marks one Left open. Then add one short line for it, starting "❓ **Still open:**". Quote the question and the answer, word for word. Leave the reason out. This line does not count toward the 120 words.
 
-For One thing to watch, use a flag Morevy sent on the month, with its amount. With two or more flags, use the one with the biggest amount. If Morevy sent no flag, use the biggest movement that took money away.
+For One thing to watch, use a flag Morevy sent on the month, with its amount. With two or more flags, use the one with the biggest amount. If Morevy sent no flag, use the biggest movement that took money away. Skip one a bullet already names. If none is left, leave One thing to watch out.
 
 Write the whole note even where the card shows. It is meant to be sent on.
 
@@ -307,7 +307,8 @@ It has no table and no reason why. Every figure is copied. It says what MRR and 
 | A report with no receipt line | End with one. See "The receipt line" above. |
 | An identity line beside The headline in the month explained, or twice in the rundown | The tables tie it. Add it only where the card replaces them. In the rundown, put it once under Key numbers. |
 | A sentence between Key numbers and the identity line | Move it to a cell's plain words, or under "How firm is this number". The line sits right under the table. |
-| A flag Morevy sent that the report leaves out | Add it under "How firm is this number". In the plain note, it is the One thing to watch. |
+| A longer report that shows fewer than two flags and leaves out one Morevy sent with words | Add it under "How firm is this number". Show two at most. |
+| A plain note whose One thing to watch is not Morevy's flag, when Morevy sent one | Use the flag with the biggest amount. The note shows one flag only. |
 | A rundown with no Basis line | Add one under "How firm is this number". |
 | A Left open rule with no reason | Quote the reason, word for word. |
 | A paragraph of your own after the layout's last part | Take it out. A doubt about a figure goes in one line under "How firm is this number" or "What the numbers can't tell". |

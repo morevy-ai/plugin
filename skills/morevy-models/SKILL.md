@@ -25,9 +25,9 @@ These rules hold in this file. You do not need another guide for them.
 2. Call `get_actuals_table`, with `from` and `to` when months were named. To split by a group column, add `group`. To split by two or three together, pass them as a list in `group`. The table ends at the month in focus, which is the latest month unless you pass `month`. For a later month, pass `month` too, set to the last month you want. A `to` past the month in focus is turned down.
 3. A big table comes in pages. If a reply has `next`, call again with every value in it, its `month` too. Keep going until `next` is empty.
 4. If you split by a group column, call `get_actuals_table` once more with no `group`, for the same months. The Checks tab ties the groups to this table.
-5. Call `get_month_movement` once, for the last month. Its rows give the customers at the start and end of that month, and the month end its card shows.
-6. Call `get_month_metrics` once, for the last month. Read its `basis`, which says how revenue was counted. It has Morevy's own revenue retention too.
-7. Call `get_movement_drivers` for the last month, once for each movement that is not zero. Its rows name the customers behind that movement. Use the list that adds up to the movement. If the reply says the list is cut short, say so in a note.
+5. Call `get_month_movement` once, for the model's last month. Pass it as `month` in this call and the next two. After a part month, the model's last month is the month before it. Its rows give the customers at the start and end of that month, and the month end its card shows.
+6. Call `get_month_metrics` once, for that month. Read its `basis`, which says how revenue was counted. It has Morevy's own revenue retention too.
+7. Call `get_movement_drivers` for that month, once for each movement that is not zero. Its rows name the customers behind that movement. Use the list that adds up to the movement. If the reply says the list is cut short, say so in a note.
 
 Do not ask the person a list of questions first. Morevy's replies hold what the model needs.
 
@@ -113,8 +113,8 @@ The By period tab has these rows, in this order. The first bridge is the whole b
 >   Inflow                     New, Returned and Growth
 >   Outflow                    Contraction and Churn
 >   % MRR growth
->   % Gross MRR retention      not on cash collected
->   % Net MRR retention        not on cash collected
+>   % Gross MRR retention      not on Billed or cash collected
+>   % Net MRR retention        not on Billed or cash collected
 >
 > Customer bridge
 >   Beginning customers        only by group
@@ -182,7 +182,7 @@ Many people open the file in Claude's own file view first. It shows cells well. 
 
 - Show the first six headline figures as tiles. A tile is a small label with the figure large under it. List the rest under the tiles.
 - Then give the last twelve months one row each: MRR at month end, money in, money out and net MRR added. With fewer months, show them all.
-- Beside each figure, draw a bar in the next cell with a formula, such as `=IF(B4=0,"",REPT("█",ROUND(B3*ABS(C9)/B4,0)))`. Here B3 is a blue cell that holds how wide a full bar is.
+- Beside each figure, draw a bar in the next cell with a formula, such as `=IFERROR(IF(B4=0,"",REPT("█",ROUND(B3*ABS(C9)/B4,0))),"")`. Here B3 is a blue cell that holds how wide a full bar is.
 - B4 holds the largest size in that column: `=MAX(MAX(C9:C20),-MIN(C9:C20))`. Money out comes in below zero, so the bar uses `ABS`.
 - When you fill the bar formula down, B3 and B4 must stay put. Lock both with dollar signs before you fill.
 - `REPT` and `ROUND` are plain Excel parts too. Use them for the bars.
@@ -202,7 +202,7 @@ Many people open the file in Claude's own file view first. It shows cells well. 
 - Beside each customer, show the amount. Show its share of that movement too. Use a formula for each.
 - Morevy may list a customer whose change is under one cent. Mark that row as a rounding crumb. Do not count it as a customer who moved.
 - The limit for a crumb is a blue cell, set to 0.01.
-- What Morevy flagged. Copy each flag or note a reply sends for the last month, as sent. In your own words, call money billed for later months deferred revenue.
+- What Morevy flagged. Copy each flag or note a reply sends for the last month, as sent. Never reword one. In a label or note of your own, call money billed for later months deferred revenue.
 - Year by year. Give each calendar year a column: Beginning MRR, the five movements and Ending MRR. Each movement is a `SUM` of its months on By period.
 - Where a year has under twelve months, write "part year" at its top. Show no growth rate for it.
 - The mix by group. Only when the model is split by a group column. Show each group's MRR, its share, its change on the year before, and its customers.
@@ -226,9 +226,10 @@ Put the charts on the Charts tab. Draw each one from the By period tab.
 - Customers: stack New and Returned above zero. Draw Churned below zero. Add a line for the net.
 - Churned customers come as a plus number. So add a helper row on By period that takes them from zero.
 - MRR over time: columns set edge to edge, one colour a group. Never use an area chart here. An area slopes down to zero where the counted months stop.
-- With a forecast, add its months to that chart in a pale shade of each group's colour.
+- With a forecast, draw that chart from helper rows on the Charts tab, under the charts. Give each series one row: the counted months, then the forecast months, each cell a link. A chart has one row of months, so a series drawn from another tab would start again at the first month.
+- Give the forecast months a pale shade of each group's colour.
 - With no group column, draw one series.
-- Draw the forecast's months and its test from the Model tab. They never go on By period.
+- The helper rows and the test read the forecast from the Model tab. A forecast month never goes on By period.
 - Year on year: net MRR added, with the twelve months across and one line a year. Make the newest year bold. Put its helper rows on the Charts tab, under the charts.
 - Red is for Churn and Contraction. Never colour a group or a neutral line red.
 - On every column series, set `invertIfNegative = False`. Without it, some apps draw money out above zero.
@@ -255,10 +256,10 @@ Check these, for the whole business and for each group:
 4. By group: the groups' Starting and the groups' Ending add up to the whole business, each month. Do not check the movements this way. A customer who moves from one group to another counts in both.
 5. The By period, Quarterly and TTM tabs end each month where Actuals ends.
 6. The last month: Ending MRR matches the month end from `get_month_movement`, to the cent. Its customers at the start, plus New and Returned, less Churn, make its end.
-7. Gross and net MRR retention worked out here match Morevy's own, to one place as sent: `=IF(TEXT(mine,"0.0%")=TEXT(Morevy,"0.0%"),0,1)` as the gap.
-8. Morevy's own checks of the month in focus, from the table's `month_checks`: if its ending adds up, and its overall check. Put both on the Checks tab beside the workbook's own, and show each result as the reply sends it. Give each a PASS or CHECK cell: PASS when Morevy's result is a pass, else CHECK. The ALL PASS cell reads those two cells too. So the file never says ALL PASS when Morevy's check did not pass.
+7. Gross and net MRR retention worked out here match Morevy's own, to one place as sent: `=IF(TEXT(mine,"0.0%")=TEXT(Morevy,"0.0%"),0,1)` as the gap. Where the rates are left out, leave this check out too, and say why beside it.
+8. Morevy's own checks of the month in focus, from the table's `month_checks`: if its ending adds up, and its overall check. Put both on the Checks tab beside the workbook's own, and show each result as the reply sends it. Give each a PASS or CHECK cell: PASS when Morevy's result is a pass, else CHECK. The ALL PASS cell reads those two cells too. So the file never says ALL PASS when Morevy's check did not pass. After a part month, the month in focus is the part month. So call the table once more, with `month` set to the model's last month, and take `month_checks` from that reply.
 9. The last month, for the whole business: add up the customers on Morevy's list, and its "Others not named" amount. They make each movement. If the reply says the list is cut short, leave this check out for that movement. Say so in a note.
-10. With a forecast: it starts where Morevy's months end.
+10. With a forecast: it starts where the model's months end. That is the last whole month.
 11. With a forecast: each Contraction and Churn share is from 0% to 100%. A Growth share is zero or more, and may pass 100%. No group falls below zero.
 
 Before you hand the file over, work its formulas out and read the Checks tab. Where you can run code, try a spreadsheet app, such as LibreOffice, before you decide you cannot. If a check reads CHECK, find the cell you copied wrong and fix it. Morevy's check totals show which group to look at. If it still does not pass, say so plainly in the file and in the chat. Never change a check to make it pass. Never add a row that forces two figures to agree. If no spreadsheet app can work the formulas out, do not say ALL PASS. Check the copied figures and totals by hand or with code, and say plainly that the Checks tab is not yet calculated.
@@ -312,6 +313,7 @@ A theme sets the colours of the bands, the tiles, the bars and the charts.
 - Slate: main #2F3A45, mid #5B6975, light #B6C0C9, band #F0F2F4.
 - Print: main #000000, mid #595959, light #BFBFBF, band #F2F2F2.
 - Use main for the title band, each header row and the first chart series. Use mid and light for the next two series. Use band behind each section heading.
+- A chart has three colours for groups. With more than three groups, draw the three biggest at the last month. Add the rest up in one more series, named Other, in a grey (#8C8C8C). Other is a `SUM`, in helper rows on the Charts tab. Say which groups it holds in a note.
 - The two reds are the same in every theme: Churn #A44A38 and Contraction #D08C7C.
 - A theme never changes the cell colours. Blue is for typed, green for a link, grey for notes and yellow for the case cell.
 - For a colour of their own, use it as main. Make the mid and light shades from it.
@@ -347,7 +349,7 @@ Read the file once more. Look for each of these.
 - A group or a neutral line is red. Use the theme's colours.
 - The file opens blank. Work the formulas out, and save the answers into the file.
 - A forecast has no test. Build the test, or say why there is none.
-- Money billed for later months has some other name in the file. Call it deferred revenue.
+- A label or note of your own gives money billed for later months some other name. Call it deferred revenue. Morevy's own flag stays as sent.
 - The hand-over has no receipt line. End with it. See "Changing it, and handing it over".
 
 ## Changing it, and handing it over
