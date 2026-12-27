@@ -45,13 +45,13 @@ Works in Claude (browser, desktop, phone), Cowork and Claude Code:
 - **The connector:** reads your numbers.
 - **The plugin:** adds four guides: figures, metrics, reports and models.
 
-**Soon:** ChatGPT and Codex.
+**Soon:** ChatGPT, Codex, Gemini and Antigravity.
 
 ## 🚀 Get started
 
-> **Note:** You need a paid Morevy plan. You just sign in.
+> **Note:** You can connect with a paid Morevy plan, a free closed-month diagnostic workspace, or Morevy's sample workspace (`demo`) when open. You just sign in with a verified email.
 
-Add Morevy from its Claude directory listing. Then connect the Morevy connector when Claude asks you to sign in. Morevy's help page has the steps for Claude, Cowork and Claude Code.
+Add Morevy from its Claude directory listing. Then connect the Morevy connector when Claude asks you to sign in. Say `demo` to explore Morevy's sample SaaS workspace, or `owner` once your own closed month is ready. Morevy's help page has the steps for Claude, Cowork and Claude Code.
 
 ## 🔎 Prove it
 
