@@ -1,0 +1,15 @@
+{
+  "name": "morevy",
+  "displayName": "Morevy",
+  "version": "1.1.2",
+  "description": "Ask Gemini and Antigravity about your recurring revenue. Morevy sends back checked figures for the months you choose.",
+  "logo": ".claude-plugin/icon.png",
+  "suggestedPrompts": [
+    "Explain last month in plain words",
+    "What changed this month, and who drove it?",
+    "Write a short update for my boss"
+  ],
+  "author": { "name": "Morevy", "url": "https://morevy.ai" },
+  "homepage": "https://morevy.ai",
+  "repository": "https://github.com/morevy-ai/plugin"
+}

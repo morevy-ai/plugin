@@ -45,7 +45,7 @@ Works in Claude (browser, desktop, phone), Cowork and Claude Code:
 - **The connector:** reads your numbers.
 - **The plugin:** adds four guides: figures, metrics, reports and models.
 
-**Soon:** ChatGPT and Codex.
+**Soon:** ChatGPT, Codex, Gemini and Antigravity.
 
 ## 🚀 Get started
 
