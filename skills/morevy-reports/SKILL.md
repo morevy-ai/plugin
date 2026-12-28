@@ -54,7 +54,7 @@ Every report must be easy for a smart 12-year-old to read.
 - Churn means a customer had revenue last month and none this month.
 - No long paragraphs. Use the tables and short bullets in the layouts below.
 - One line per bullet.
-- Write no em dashes. Use a period or a comma.
+- Write no em dashes of your own. Use a period or a comma. A rule or reason you quote stays word for word.
 
 ## Signs that help the eye
 
@@ -315,7 +315,7 @@ It has no table and no reason why. Every figure is copied. It says what MRR and 
 | A paragraph of your own after the layout's last part | Take it out. A doubt about a figure goes in one line under "How firm is this number" or "What the numbers can't tell". |
 | More than one block of next questions, or more than three | Keep one Ask next block, with three at most. |
 | An arrow on a line under Added money or Took money away | Take it off. The arrows are for the "What moved" table. |
-| An em dash | Use a period or a comma. |
+| An em dash of your own | Use a period or a comma. |
 
 ## If something is missing
 
