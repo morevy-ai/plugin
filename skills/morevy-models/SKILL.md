@@ -50,6 +50,8 @@ When more than one choice is missing, ask for them together in one short message
 - If the reply says a table by group is not saved, pass on what it says. Morevy's own line tells the person what to do.
 - A figure Morevy sent empty stays empty. Never type a zero or a guess in its place. A zero says the amount was nothing. Empty says Morevy has no figure.
 - Morevy leaves out a row that is zero in every month, such as Unchanged. If the model needs that row, you may fill it with 0. Add a note that says Morevy left it out because it was zero.
+- If the table's reply has `windows_note`, the quarter and year figures are not worked out. Say so. Never add months up in their place.
+- Then offer to check the cost. Call `check_figures` with `compare` set to `windows`, and the same `group` if the table has one. Morevy works them out only after the person says yes.
 - If a reply's note says a month may be a part month, end the model at the month before it. Keep that month on Actuals as sent, marked as a part month. Leave it off every other tab.
 - Say why in a note on the Summary and the Record. A part month's Churn is the file running out, not customers leaving.
 - Some things Morevy does not send. If the person wants one, say Morevy does not have it. Then offer the nearest thing Morevy can answer, as the figures guide says.
@@ -89,8 +91,9 @@ Use these tabs, in this order. After the Summary, they follow Morevy's own model
 > Charts       the charts, drawn from By period
 > Cover        what the file is, where the figures came from, the colour key
 > By period    the MRR bridge, then the Customer bridge, one column a month
-> Quarterly    only whole calendar quarters
-> TTM          only with 12 months or more, each column the 12 months to that month
+> Quarterly    only whole calendar quarters, as Morevy sent them
+> Annual       H1, H2 and years, as Morevy sent them
+> TTM          only with 12 months or more, each column the sum of the 12 months to that month
 > Inputs       a forecast the person asked for
 > Actuals      Morevy's numbers, as sent
 > Model        a forecast the person asked for
@@ -135,7 +138,17 @@ The By period tab has these rows, in this order. The first bridge is the whole b
 - For the whole business, Morevy sends no count of customers at the start or end of a month. Leave those rows out, and say why in a note.
 - Gross MRR retention is Beginning plus Contraction plus Churn, over Beginning. Net MRR retention adds Growth too.
 - If the `basis` says Billed or cash collected, leave both of those rates out. Deferred revenue is money billed for later months. It makes a customer look like a loss in the months after. Say so in a note.
-- Quarterly and TTM show the whole business, with the same rows. Beginning is the first month's, Ending is the last month's, and each movement is a `SUM` of its months.
+- Quarterly, Annual and TTM have the same rows. Beginning is the first month's, and Ending is the last month's.
+- On Quarterly and Annual, each movement is Morevy's own figure. It comes in `windows`, in the table's reply. Copy each one to Actuals, as sent. Then point at it from the tab.
+- Morevy set each one end to end: the last month against the month before the first month, customer by customer. It is not the sum of its months.
+- Never add months up to make a quarter or a year of recurring revenue. TTM is the only tab that adds months up there. On TTM, each movement is a `SUM` of its months.
+- If the `basis` says Billed or cash collected, Morevy sends no `windows`. Then add up the months of each quarter and each year, and write "Sum of months" in that row. Annual has one column for each year.
+- Annual has one column for each H1, H2, year and year to date Morevy sent, in time order. Name them like H1 2026, H2 2026, 2026 and 2026 to date. Leave the tab out when Morevy sent none.
+- Above Beginning, add a row named "How the movements are counted". It reads "End to end" on Quarterly and Annual, and "Sum of months" on TTM.
+- Where Morevy sent no figure for a quarter, show its Beginning, Ending and Net change only. Net change is Ending less Beginning. Leave its movements empty.
+- Write "Not worked out" in grey for that quarter, in the "How the movements are counted" row and in its Check. Add one grey note that says why.
+- Split by a group column, give each group its own bridge under the whole business, on Quarterly and Annual. Its figures come in `group_windows`. Do this only when Morevy sent them.
+- Add one note above the groups. A customer who moves group is Churn in one group and New in the other. So the groups' movements do not add up to the total's. Their Beginning and Ending do.
 
 ## The Summary tab
 
@@ -203,7 +216,7 @@ Many people open the file in Claude's own file view first. It shows cells well. 
 - Morevy may list a customer whose change is under one cent. Mark that row as a rounding crumb. Do not count it as a customer who moved.
 - The limit for a crumb is a blue cell, set to 0.01.
 - What Morevy flagged. Copy each flag or note a reply sends for the last month, as sent. Never reword one. In a label or note of your own, call money billed for later months deferred revenue.
-- Year by year. Give each calendar year a column: Beginning MRR, the five movements and Ending MRR. Each movement is a `SUM` of its months on By period.
+- Year by year. Give each calendar year a column: Beginning MRR, the five movements and Ending MRR. Each movement is Morevy's own figure for the year, from `windows`. Never add its months up. Where Morevy sent none, leave the movements empty and write "not worked out" at its top. If the `basis` says Billed or cash collected, add the year's months up, and write "sum of months" at its top.
 - Where a year has under twelve months, write "part year" at its top. Show no growth rate for it.
 - The mix by group. Only when the model is split by a group column. Show each group's MRR, its share, its change on the year before, and its customers.
 
@@ -254,7 +267,7 @@ Check these, for the whole business and for each group:
 2. Each month after the first: Starting is the month before's Ending.
 3. By group: the customers at the start, plus New and Returned, less Churn, make the end. A refund month can take a customer out of the count with no Churn. Then this check can read CHECK on true figures. Say so, and name the month.
 4. By group: the groups' Starting and the groups' Ending add up to the whole business, each month. Do not check the movements this way. A customer who moves from one group to another counts in both.
-5. The By period, Quarterly and TTM tabs end each month where Actuals ends.
+5. The By period, Quarterly, Annual and TTM tabs end each month where Actuals ends. On Quarterly and Annual, each column Morevy sent has a Check. It is Beginning plus its movements, less Ending. A column Morevy did not send has no check. It reads "Not worked out", never PASS.
 6. The last month: Ending MRR matches the month end from `get_month_movement`, to the cent. Its customers at the start, plus New and Returned, less Churn, make its end.
 7. Gross and net MRR retention worked out here match Morevy's own, to one place as sent: `=IF(TEXT(mine,"0.0%")=TEXT(Morevy,"0.0%"),0,1)` as the gap. Where the rates are left out, leave this check out too, and say why beside it.
 8. Morevy's own checks of the month in focus, from the table's `month_checks`: if its ending adds up, and its overall check. Put both on the Checks tab beside the workbook's own, and show each result as the reply sends it. Give each a PASS or CHECK cell: PASS when Morevy's result is a pass, else CHECK. The ALL PASS cell reads those two cells too. So the file never says ALL PASS when Morevy's check did not pass. After a part month, the month in focus is the part month. So call the table once more, with `month` set to the model's last month, and take `month_checks` from that reply.
@@ -338,6 +351,7 @@ Read the file once more. Look for each of these.
 - A total or a rate is typed in. Make it a formula. It points at Actuals.
 - One formula holds a whole range in a test. Give each month its own cell. Then use `MAX` and `MIN`.
 - A total adds up the groups. Use the whole business table from Morevy. A forecast's Ending is the one case where the groups are added up.
+- A quarter's or a year's movement adds up its months. Use Morevy's own figure from `windows`. If Morevy sent none, leave it empty. Only Billed or cash collected revenue adds months up.
 - A sign is flipped on Churn. Keep each figure as sent.
 - The person had to type a workspace, month, time range, or group column from a list. Offer choices to click or a numbered list. Use the value the person picked.
 - A check was changed so it would pass. Find the cell you copied wrong. Fix that cell.

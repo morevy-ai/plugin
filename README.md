@@ -4,7 +4,7 @@
 
 Reconciled SaaS metrics & revenue modeling.
 
-Version: 1.1.2 · License: MIT.
+Version: 1.1.3 · License: MIT.
 
 ## ❌ Without Morevy
 
@@ -117,7 +117,7 @@ Morevy gives you the number and what moved. It stops there, on purpose.
 - **No score or grade.** It never says a number is good or bad. It does not know what good looks like for your company.
 - **No benchmark.** It puts no other company's or industry's figure beside yours. Most published figures do not say how they were counted.
 - **No reasons.** It says who left or paid less, not why. Morevy does not know why.
-- **No forecast, and no future lifetime value.** A forecast in a model is yours. Lifetime value is the revenue so far.
+- **No forecast of Morevy's own, and no future lifetime value.** Morevy checks past months only. A forecast in a model, or a pace you confirm in chat, is marked as yours. Lifetime value is the revenue so far.
 - **No edits.** Morevy can review a month, but no tool can change your figures.
 
 ## 📚 Included guides
