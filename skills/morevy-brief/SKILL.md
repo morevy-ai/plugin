@@ -24,6 +24,12 @@ Read the figures before you say a word about looks. A good idea for the page com
 3. Call `get_month_metrics`.
 4. Call `get_rules_applied`.
 
+Use the person's own workspace, unless they name one.
+
+- If they name a company or a client, call `list_workspaces` and use the one that matches.
+- Never swap a workspace the person named for their own, or for one they did not name.
+- If more than one could fit, let them pick. See "Pick from a list" below.
+
 Do not open with a list of questions. Morevy's replies hold what the page needs.
 
 If Morevy says the month is not worked out, stop here. Follow the Morevy figures guide to get it worked out. A brief can only be built on checked figures.
@@ -142,6 +148,19 @@ Say in one line what you made. Then offer three short changes, fitted to this pa
 > 3. Try it as a weather report
 
 Take any change they ask for. The rules for the numbers stay the same.
+
+## Pick from a list
+
+When the person must pick a workspace, a month, a time range, or a group, call `pick_report` if it is there, so they pick from lists. If it is not there, or its reply holds no lists, show a short numbered list.
+
+- Put the likely choice first.
+- Use the value that matches the person's reply.
+- Do not make the person type a name or value that is in the list.
+- If there are many, show the likely ones first. Let the person narrow the list.
+- Ask only when this guide needs a choice that the message, or a default here, does not make clear. If only one choice fits, use it and say which one. A name the person gave is never swapped for their own workspace, or for one they did not name: the figures guide says how to find it.
+- Do not ask a list of questions before you start the work.
+
+When more than one choice is missing, ask for them together in one short message. Give each field its own short numbered list with a heading. Say how to answer, such as "Reply with one number for each field, like 1, 1, 1, 1."
 
 ## One finished example
 

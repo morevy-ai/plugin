@@ -139,7 +139,7 @@ They work in Claude, Cowork and Claude Code.
 
 ## 📦 About this repo
 
-This repo holds Morevy's server location and the four guides. It runs nothing on your computer. Morevy does the math on its own servers. That code is not here.
+This repo holds Morevy's server location and the five guides. It runs nothing on your computer. Morevy does the math on its own servers. That code is not here.
 
 > **Note:** Morevy writes the guides. Changes made here get replaced. To suggest one, use the contact details on Morevy's listing page.
 
