@@ -90,6 +90,7 @@ An AI can get a number wrong from memory. A wrong figure on a good-looking page 
 - Have the script build each sentence from the figures too. Then a sentence cannot clash with its own number. It also changes when the month changes.
 - A headline says what the month did. It may compare the month with the months before it.
 - A headline does not say good or bad. Morevy reports and the person judges.
+- No softer word stands in for one, such as healthy, normal, high or low. That holds all over the page.
 - Show money in whole dollars unless the person asks for cents.
 - Cents make two figures that agree look one cent apart. Then the reader starts to doubt both.
 - Do the sums on the full figures and round only what you show.

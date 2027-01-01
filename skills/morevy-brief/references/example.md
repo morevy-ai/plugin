@@ -25,6 +25,7 @@ October was the company's first down month in 15 months. That fact suited a fron
 - **Lead story:** three columns with a drop cap. Every sentence is built from the figures.
 - **Two side stories:** who left and who joined, each with its list of names and amounts.
 - **The sums:** the month from start to end as a bridge chart, with an "Adds up to the dollar" stamp.
+- The stamp is true of the full figures. The receipt says rounded lines can look a dollar out.
 - **Reader's own sum:** tick a customer who left to see the month without that loss.
 - It is marked "Your own sum. Not checked by Morevy."
 - **The record:** the last twelve issues as a table and as bars.
