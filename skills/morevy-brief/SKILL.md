@@ -137,7 +137,7 @@ The person will step to other months. A month that shows a half-empty page feels
 
 The person should not have to find the flaws for you. Do each check once and fix what you find.
 
-1. **The numbers tie.** For every month, the start plus the five movements equals the end. Check with code if you can run code.
+1. **The numbers tie.** For every month, the start plus the five movements equals the end. Check the full figures, before any rounding. Check with code if you can run code.
 2. **Three months.** Look at the first month, a middle month and the latest month. Each fills the page.
 3. **A phone.** Look at it as wide as a phone. Nothing runs off the side.
 4. **The card.** Every part on the card is on the page, in the fonts you named, with one accent colour.
