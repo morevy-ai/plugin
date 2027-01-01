@@ -4,7 +4,7 @@
 
 Reconciled SaaS metrics & revenue modeling.
 
-Version: 1.1.3 · License: MIT.
+Version: 1.2.0 · License: MIT.
 
 ## ❌ Without Morevy
 
@@ -43,7 +43,7 @@ The last line is the receipt: the month, the version, and the check result.
 Works in Claude (browser, desktop, phone), Cowork and Claude Code:
 
 - **The connector:** reads your numbers.
-- **The plugin:** adds four guides: figures, metrics, reports and models.
+- **The plugin:** adds five guides: figures, metrics, reports, models and briefs.
 
 **Soon:** ChatGPT, Codex, Gemini and Antigravity.
 
@@ -128,6 +128,7 @@ They work in Claude, Cowork and Claude Code.
 - **Reports:** how to write a monthly rundown or a short note.
 - **Models:** how to build an Excel model that checks back to Morevy.
 - **Metrics:** what each number means, and how it can go wrong.
+- **Briefs:** how to build your own page from your numbers, in any look.
 
 ## 📤 What it sends
 
@@ -138,7 +139,7 @@ They work in Claude, Cowork and Claude Code.
 
 ## 📦 About this repo
 
-This repo holds Morevy's server location and the four guides. It runs nothing on your computer. Morevy does the math on its own servers. That code is not here.
+This repo holds Morevy's server location and the five guides. It runs nothing on your computer. Morevy does the math on its own servers. That code is not here.
 
 > **Note:** Morevy writes the guides. Changes made here get replaced. To suggest one, use the contact details on Morevy's listing page.
 
